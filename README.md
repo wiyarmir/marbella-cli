@@ -7,10 +7,11 @@ No es oficial. Solo lee páginas públicas y no guarda nada.
 
 ## Instalar
 
+Descarga el binario de tu sistema (macOS, Linux o Windows) desde
+[Releases](https://github.com/wiyarmir/marbella-cli/releases), o con Go:
+
 ```sh
 go install github.com/wiyarmir/marbella-cli/cmd/marbella@latest
-# o, desde el repositorio:
-go build -o bin/marbella ./cmd/marbella
 ```
 
 ## Uso
@@ -97,8 +98,11 @@ aviso cuando hay más; `buscar` y `limite` lo ajustan.
 ## Desarrollo
 
 ```sh
+go build -o bin/marbella ./cmd/marbella
 go test ./...
 ```
+
+Una etiqueta `vX.Y.Z` publica la versión con sus binarios.
 
 Las pruebas usan páginas y respuestas reales capturadas en `testdata/`.
 

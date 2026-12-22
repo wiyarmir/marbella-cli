@@ -10,7 +10,9 @@ import (
 	"time"
 )
 
-const userAgent = "marbella-cli/" + version + " (+https://github.com/wiyarmir/marbella-cli)"
+func userAgent() string {
+	return "marbella-cli/" + version + " (+https://github.com/wiyarmir/marbella-cli)"
+}
 
 // Hosts. Variables so the tests can point them at a local server.
 var (
@@ -33,7 +35,7 @@ const maxBody = 16 << 20
 // do sends a request, trying once more after a network error or a 5xx. Every
 // request here is a read, so repeating it is safe.
 func do(req *http.Request) ([]byte, *url.URL, error) {
-	req.Header.Set("User-Agent", userAgent)
+	req.Header.Set("User-Agent", userAgent())
 	var lastErr error
 	for attempt := 0; attempt < 2; attempt++ {
 		if attempt > 0 {

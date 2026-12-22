@@ -7,11 +7,24 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"runtime/debug"
 	"strconv"
 	"strings"
 )
 
-const version = "0.1.0"
+// version is set by the release build (-X main.version); a "go install" build
+// takes it from the module version instead.
+var version string
+
+func init() {
+	if version != "" {
+		return
+	}
+	version = "dev"
+	if info, ok := debug.ReadBuildInfo(); ok && strings.HasPrefix(info.Main.Version, "v") {
+		version = strings.TrimPrefix(info.Main.Version, "v")
+	}
+}
 
 const ayuda = `marbella — el Ayuntamiento de Marbella desde la terminal (no oficial)
 
