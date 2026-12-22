@@ -1,11 +1,15 @@
 package main
 
 import (
+	"context"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"strings"
 	"testing"
+
+	"github.com/modelcontextprotocol/go-sdk/mcp"
 )
 
 // The fixtures in testdata/ are pages and responses captured from the live
@@ -290,16 +294,103 @@ func TestCitaClient(t *testing.T) {
 }
 
 func TestParseArgs(t *testing.T) {
-	o, err := parseArgs([]string{"empleo", "ver", "5111", "--json", "-q", "a b", "-p", "3"})
+	o, err := parseArgs([]string{"empleo", "ver", "5111", "--json", "-q", "a b", "--pagina=3", "-n", "5"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !o.json || o.q != "a b" || o.pagina != 3 || strings.Join(o.args, " ") != "empleo ver 5111" {
+	if !o.json || o.q != "a b" || o.pagina != 3 || o.limite != 5 || strings.Join(o.args, " ") != "empleo ver 5111" {
 		t.Errorf("%+v", o)
 	}
-	for _, bad := range [][]string{{"empleo", "-p"}, {"empleo", "-p", "0"}, {"empleo", "-p", "x"}} {
-		if _, err := parseArgs(bad); err == nil {
-			t.Errorf("%v should fail", bad)
+	if o, _ := parseArgs([]string{"empleo", "--help"}); !o.ayuda {
+		t.Error("--help after a command should ask for help")
+	}
+	if o, _ := parseArgs([]string{"--", "-q"}); len(o.args) != 1 || o.args[0] != "-q" {
+		t.Errorf("-- should end the options: %+v", o)
+	}
+	for _, bad := range [][]string{{"empleo", "-p"}, {"empleo", "-p", "0"}, {"empleo", "-n", "x"}, {"empleo", "--jsno"}} {
+		_, err := parseArgs(bad)
+		if !errors.As(err, &usoError{}) {
+			t.Errorf("%v should be a usage error, got %v", bad, err)
 		}
+	}
+}
+
+func TestRunUsageErrors(t *testing.T) {
+	for _, bad := range [][]string{{"nada"}, {"cita"}, {"cita", "horas", "1002"}, {"empleo", "ver"}, {"tramites", "x"}} {
+		if err := run(bad); !errors.As(err, &usoError{}) {
+			t.Errorf("%v should be a usage error, got %v", bad, err)
+		}
+	}
+}
+
+func TestItemsLimit(t *testing.T) {
+	list, _ := parseTramites(fixture(t, "sede-tramites.html"))
+	out := items(list, "", 0)
+	if out.Total != 200 || len(out.Items) != limitePorDefecto || out.Aviso == "" {
+		t.Errorf("default limit: total=%d items=%d aviso=%q", out.Total, len(out.Items), out.Aviso)
+	}
+	out = items(list, "empadronamiento", 0)
+	if out.Total != 3 || len(out.Items) != 3 || out.Aviso != "" {
+		t.Errorf("search: %+v", out)
+	}
+	if out := items(nil, "", 0); out.Items == nil {
+		t.Error("an empty result must be an empty list, not null")
+	}
+}
+
+// Talks to the server the way a client does, over an in-memory transport.
+func TestMCPServer(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/dossier" {
+			w.Write(fixture(t, "sede-tramites.html"))
+			return
+		}
+		http.NotFound(w, r)
+	}))
+	defer srv.Close()
+	defer func(old string) { baseSede = old }(baseSede)
+	baseSede = srv.URL
+
+	ctx := context.Background()
+	ct, st := mcp.NewInMemoryTransports()
+	ss, err := newServer().Connect(ctx, st, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer ss.Close()
+	cs, err := mcp.NewClient(&mcp.Implementation{Name: "test", Version: "0"}, nil).Connect(ctx, ct, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer cs.Close()
+
+	tools, err := cs.ListTools(ctx, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(tools.Tools) != 10 {
+		t.Errorf("got %d tools, want 10", len(tools.Tools))
+	}
+	for _, tl := range tools.Tools {
+		if !strings.HasPrefix(tl.Name, "marbella_") || tl.Description == "" || tl.Annotations == nil || !tl.Annotations.ReadOnlyHint {
+			t.Errorf("tool %s lacks a prefix, a description or the read-only hint", tl.Name)
+		}
+	}
+
+	res, err := cs.CallTool(ctx, &mcp.CallToolParams{Name: "marbella_tramites", Arguments: map[string]any{"buscar": "vados"}})
+	if err != nil || res.IsError {
+		t.Fatalf("marbella_tramites: %v %+v", err, res)
+	}
+	if text := res.Content[0].(*mcp.TextContent).Text; !strings.Contains(text, "Vados (Autorizaciones") {
+		t.Errorf("result: %s", text)
+	}
+
+	// A wrong argument comes back as a tool error the model can read and fix.
+	res, err = cs.CallTool(ctx, &mcp.CallToolParams{Name: "marbella_listado", Arguments: map[string]any{"seccion": "nope"}})
+	if err != nil || !res.IsError {
+		t.Fatalf("unknown section should be a tool error: %v %+v", err, res)
+	}
+	if text := res.Content[0].(*mcp.TextContent).Text; !strings.Contains(text, "ordenanzas") {
+		t.Errorf("the error should list the valid sections: %s", text)
 	}
 }

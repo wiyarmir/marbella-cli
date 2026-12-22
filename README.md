@@ -8,9 +8,9 @@ No es oficial. Solo lee páginas públicas y no guarda nada.
 ## Instalar
 
 ```sh
-go install github.com/wiyarmir/marbella-cli@latest   # deja el binario como marbella-cli
+go install github.com/wiyarmir/marbella-cli/cmd/marbella@latest
 # o, desde el repositorio:
-go build -o bin/marbella .
+go build -o bin/marbella ./cmd/marbella
 ```
 
 ## Uso
@@ -34,9 +34,19 @@ marbella cita horas CENTRO SERVICIO AAAA-MM-DD   Horas libres de un día
 marbella mcp                           Servidor MCP por stdio
 ```
 
-Opciones, en cualquier posición: `-q TEXTO` filtra por palabras (sin distinguir
-mayúsculas ni tildes), `-p N` pide otra página del listado, `--json` da la salida
-en JSON.
+Opciones, en cualquier posición:
+
+| Opción | Qué hace |
+|---|---|
+| `-q`, `--buscar TEXTO` | solo las entradas que contienen esas palabras (sin distinguir mayúsculas ni tildes) |
+| `-n`, `--limite N` | como mucho N entradas |
+| `-p`, `--pagina N` | página N de un listado de sección |
+| `--json` | salida en JSON |
+| `-h`, `--help` | ayuda |
+| `--version` | versión |
+
+Los datos salen por la salida estándar y los errores por la de error. Estado de
+salida: `0` bien, `1` falló una fuente, `2` orden mal escrita.
 
 ```sh
 marbella empleo -q bombero
@@ -57,8 +67,11 @@ claude mcp add marbella -- /ruta/a/marbella mcp
 
 Herramientas, todas de solo lectura: `marbella_noticias`, `marbella_agenda`,
 `marbella_listado`, `marbella_ficha`, `marbella_tramites`, `marbella_tramite`,
-`marbella_cita_centros`,
-`marbella_cita_servicios`, `marbella_cita_dias`, `marbella_cita_horas`.
+`marbella_cita_centros`, `marbella_cita_servicios`, `marbella_cita_dias`,
+`marbella_cita_horas`.
+
+Los listados devuelven como mucho 50 entradas por llamada, con el total y un
+aviso cuando hay más; `buscar` y `limite` lo ajustan.
 
 ## Fuentes
 

@@ -27,21 +27,40 @@ var client = func() *http.Client {
 	return &http.Client{Timeout: 30 * time.Second, Jar: jar}
 }()
 
+// maxBody caps what is read from a response; the largest page seen is under 1 MB.
+const maxBody = 16 << 20
+
+// do sends a request, trying once more after a network error or a 5xx. Every
+// request here is a read, so repeating it is safe.
 func do(req *http.Request) ([]byte, *url.URL, error) {
 	req.Header.Set("User-Agent", userAgent)
-	resp, err := client.Do(req)
-	if err != nil {
-		return nil, nil, err
+	var lastErr error
+	for attempt := 0; attempt < 2; attempt++ {
+		if attempt > 0 {
+			time.Sleep(time.Second)
+			if req.GetBody != nil {
+				req.Body, _ = req.GetBody()
+			}
+		}
+		resp, err := client.Do(req)
+		if err != nil {
+			lastErr = err
+			continue
+		}
+		body, err := io.ReadAll(io.LimitReader(resp.Body, maxBody))
+		resp.Body.Close()
+		switch {
+		case err != nil:
+			lastErr = err
+		case resp.StatusCode >= 500:
+			lastErr = fmt.Errorf("%s: HTTP %d", req.URL, resp.StatusCode)
+		case resp.StatusCode != http.StatusOK:
+			return nil, nil, fmt.Errorf("%s: HTTP %d", req.URL, resp.StatusCode)
+		default:
+			return body, resp.Request.URL, nil
+		}
 	}
-	defer resp.Body.Close()
-	body, err := io.ReadAll(resp.Body)
-	if err != nil {
-		return nil, nil, err
-	}
-	if resp.StatusCode != http.StatusOK {
-		return nil, nil, fmt.Errorf("%s: HTTP %d", req.URL, resp.StatusCode)
-	}
-	return body, resp.Request.URL, nil
+	return nil, nil, lastErr
 }
 
 // get returns the body and the final URL after redirects.

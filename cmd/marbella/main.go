@@ -4,6 +4,7 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os"
 	"strconv"
@@ -31,38 +32,84 @@ const ayuda = `marbella — el Ayuntamiento de Marbella desde la terminal (no of
   marbella cita horas CENTRO SERVICIO AAAA-MM-DD   Horas libres de un día
   marbella mcp                           Servidor MCP por stdio
 
-Opciones: -q TEXTO filtra por texto · -p N página del listado · --json salida JSON
+Opciones (en cualquier posición):
+  -q, --buscar TEXTO   solo las entradas que contienen esas palabras
+  -n, --limite N       como mucho N entradas
+  -p, --pagina N       página N de un listado de sección
+      --json           salida en JSON
+  -h, --help           esta ayuda
+      --version        versión
+
+Los datos salen por la salida estándar y los errores por la de error.
+Estado de salida: 0 bien, 1 falló una fuente, 2 orden mal escrita.
 `
 
 type opts struct {
-	json   bool
-	q      string
-	pagina int
-	args   []string
+	json    bool
+	ayuda   bool
+	version bool
+	q       string
+	pagina  int
+	limite  int
+	args    []string
 }
 
+// usoError marks a mistake in how the command was written (exit status 2), as
+// opposed to a source that failed (exit status 1).
+type usoError struct{ msg string }
+
+func (e usoError) Error() string { return e.msg }
+
+func uso(format string, a ...any) error { return usoError{fmt.Sprintf(format, a...)} }
+
+// parseArgs accepts options anywhere on the line, as --name value or
+// --name=value; "--" ends them.
 func parseArgs(argv []string) (opts, error) {
 	o := opts{pagina: 1}
 	for i := 0; i < len(argv); i++ {
-		switch a := argv[i]; a {
+		a := argv[i]
+		if a == "--" {
+			o.args = append(o.args, argv[i+1:]...)
+			break
+		}
+		if !strings.HasPrefix(a, "-") || a == "-" {
+			o.args = append(o.args, a)
+			continue
+		}
+		name, val, hasVal := strings.Cut(a, "=")
+		switch name {
 		case "--json":
 			o.json = true
-		case "-q", "-p":
+			continue
+		case "-h", "--help", "--ayuda":
+			o.ayuda = true
+			continue
+		case "--version":
+			o.version = true
+			continue
+		case "-q", "--buscar", "-p", "--pagina", "-n", "--limite":
+		default:
+			return o, uso("opción desconocida %s", name)
+		}
+		if !hasVal {
 			if i+1 >= len(argv) {
-				return o, fmt.Errorf("falta el valor de %s", a)
+				return o, uso("falta el valor de %s", name)
 			}
 			i++
-			if a == "-q" {
-				o.q = argv[i]
-			} else {
-				n, err := strconv.Atoi(argv[i])
-				if err != nil || n < 1 {
-					return o, fmt.Errorf("-p espera un número de página, no %q", argv[i])
-				}
-				o.pagina = n
-			}
-		default:
-			o.args = append(o.args, a)
+			val = argv[i]
+		}
+		if name == "-q" || name == "--buscar" {
+			o.q = val
+			continue
+		}
+		n, err := strconv.Atoi(val)
+		if err != nil || n < 1 {
+			return o, uso("%s espera un número mayor que cero, no %q", name, val)
+		}
+		if name == "-p" || name == "--pagina" {
+			o.pagina = n
+		} else {
+			o.limite = n
 		}
 	}
 	return o, nil
@@ -92,6 +139,14 @@ next:
 	return out
 }
 
+// recortar keeps the first n items; n <= 0 keeps them all.
+func recortar(items []Item, n int) []Item {
+	if n > 0 && len(items) > n {
+		return items[:n]
+	}
+	return items
+}
+
 func printJSON(v any) error {
 	enc := json.NewEncoder(os.Stdout)
 	enc.SetIndent("", "  ")
@@ -107,7 +162,7 @@ func printItems(items []Item, o opts) error {
 		return printJSON(items)
 	}
 	if len(items) == 0 {
-		fmt.Println("Sin resultados.")
+		fmt.Fprintln(os.Stderr, "Sin resultados.")
 		return nil
 	}
 	for _, it := range items {
@@ -165,13 +220,17 @@ func run(argv []string) error {
 	if err != nil {
 		return err
 	}
-	if len(o.args) == 0 || o.args[0] == "ayuda" || o.args[0] == "help" || o.args[0] == "-h" || o.args[0] == "--help" {
+	if o.version {
+		fmt.Println(version)
+		return nil
+	}
+	if o.ayuda || len(o.args) == 0 || o.args[0] == "ayuda" || o.args[0] == "help" {
 		fmt.Print(ayuda)
 		return nil
 	}
 	cmd, rest := o.args[0], o.args[1:]
 	switch cmd {
-	case "version", "--version":
+	case "version":
 		fmt.Println(version)
 		return nil
 	case "mcp":
@@ -181,13 +240,13 @@ func run(argv []string) error {
 		if err != nil {
 			return err
 		}
-		return printItems(filtrar(items, o.q), o)
+		return printItems(recortar(filtrar(items, o.q), o.limite), o)
 	case "agenda":
 		items, err := agenda()
 		if err != nil {
 			return err
 		}
-		return printItems(filtrar(items, o.q), o)
+		return printItems(recortar(filtrar(items, o.q), o.limite), o)
 	case "tramites":
 		if len(rest) == 2 && rest[0] == "ver" {
 			t, err := tramite(rest[1])
@@ -211,23 +270,23 @@ func run(argv []string) error {
 			return nil
 		}
 		if len(rest) > 0 {
-			return fmt.Errorf("uso: marbella tramites [ver ID]")
+			return uso("uso: marbella tramites [ver ID]")
 		}
 		items, err := tramites()
 		if err != nil {
 			return err
 		}
-		return printItems(filtrar(items, o.q), o)
+		return printItems(recortar(filtrar(items, o.q), o.limite), o)
 	case "cita":
 		return runCita(rest, o)
 	}
 	sec, err := seccion(cmd)
 	if err != nil {
-		return fmt.Errorf("comando desconocido %q; prueba «marbella ayuda»", cmd)
+		return uso("comando desconocido %q; prueba «marbella ayuda»", cmd)
 	}
 	if len(rest) > 0 {
 		if rest[0] != "ver" || len(rest) != 2 {
-			return fmt.Errorf("uso: marbella %s [ver ID]", cmd)
+			return uso("uso: marbella %s [ver ID]", cmd)
 		}
 		f, err := ficha(sec, rest[1])
 		if err != nil {
@@ -239,13 +298,13 @@ func run(argv []string) error {
 	if err != nil {
 		return err
 	}
-	return printItems(filtrar(items, o.q), o)
+	return printItems(recortar(filtrar(items, o.q), o.limite), o)
 }
 
 func runCita(args []string, o opts) error {
-	uso := fmt.Errorf("uso: marbella cita centros | servicios CENTRO | dias SERVICIO | horas CENTRO SERVICIO AAAA-MM-DD")
+	mal := uso("uso: marbella cita centros | servicios CENTRO | dias SERVICIO | horas CENTRO SERVICIO AAAA-MM-DD")
 	if len(args) == 0 {
-		return uso
+		return mal
 	}
 	switch {
 	case args[0] == "centros" && len(args) == 1:
@@ -268,7 +327,7 @@ func runCita(args []string, o opts) error {
 			return printJSON(ss)
 		}
 		if len(ss) == 0 {
-			fmt.Println("Ese centro no ofrece servicios con cita previa.")
+			fmt.Fprintln(os.Stderr, "Ese centro no ofrece servicios con cita previa.")
 		}
 		for _, s := range ss {
 			fmt.Printf("%s  %s — %s (%s)\n", s.ID, s.Nombre, s.Descripcion, s.Ubicacion)
@@ -282,7 +341,7 @@ func runCita(args []string, o opts) error {
 			return printJSON(ds)
 		}
 		if len(ds) == 0 {
-			fmt.Println("Sin días con citas libres.")
+			fmt.Fprintln(os.Stderr, "Sin días con citas libres.")
 		}
 		for _, d := range ds {
 			fmt.Println(d)
@@ -296,21 +355,26 @@ func runCita(args []string, o opts) error {
 			return printJSON(hs)
 		}
 		if len(hs) == 0 {
-			fmt.Println("Sin horas libres ese día.")
+			fmt.Fprintln(os.Stderr, "Sin horas libres ese día.")
 		}
 		for _, h := range hs {
 			fmt.Printf("%s  (%d libres)\n", h.Hora, h.Libres)
 		}
 		fmt.Println("\nPara reservar: " + citaForm())
 	default:
-		return uso
+		return mal
 	}
 	return nil
 }
 
 func main() {
-	if err := run(os.Args[1:]); err != nil {
-		fmt.Fprintln(os.Stderr, "marbella:", err)
-		os.Exit(1)
+	err := run(os.Args[1:])
+	if err == nil {
+		return
 	}
+	fmt.Fprintln(os.Stderr, "marbella:", err)
+	if errors.As(err, &usoError{}) {
+		os.Exit(2)
+	}
+	os.Exit(1)
 }

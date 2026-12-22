@@ -64,7 +64,11 @@ func seccion(nombre string) (Seccion, error) {
 			return s, nil
 		}
 	}
-	return Seccion{}, fmt.Errorf("sección desconocida %q", nombre)
+	names := make([]string, len(secciones))
+	for i, s := range secciones {
+		names[i] = s.Nombre
+	}
+	return Seccion{}, fmt.Errorf("sección desconocida %q; las que hay son: %s", nombre, strings.Join(names, ", "))
 }
 
 var (
