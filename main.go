@@ -23,7 +23,8 @@ const ayuda = `marbella — el Ayuntamiento de Marbella desde la terminal (no of
   marbella fiscales                      Ordenanzas fiscales
   marbella reglamentos                   Reglamentos municipales
   marbella <sección> ver ID              Ficha con fechas y documentos adjuntos
-  marbella tramites                      Áreas del catálogo de la sede electrónica
+  marbella tramites                      Catálogo de trámites de la sede electrónica
+  marbella tramites ver ID               Requisitos, plazos y documentación de un trámite
   marbella cita centros                  Oficinas con cita previa
   marbella cita servicios CENTRO         Servicios de una oficina
   marbella cita dias SERVICIO            Días con citas libres
@@ -188,22 +189,35 @@ func run(argv []string) error {
 		}
 		return printItems(filtrar(items, o.q), o)
 	case "tramites":
-		t, err := tramites()
+		if len(rest) == 2 && rest[0] == "ver" {
+			t, err := tramite(rest[1])
+			if err != nil {
+				return err
+			}
+			if o.json {
+				return printJSON(t)
+			}
+			fmt.Println(t.Titulo)
+			if t.SIA != "" {
+				fmt.Println("Código SIA: " + t.SIA)
+			}
+			fmt.Println(t.URL)
+			for _, sec := range t.Secciones {
+				fmt.Printf("\n%s\n%s\n", strings.ToUpper(sec.Titulo), sec.Texto)
+			}
+			if t.Tramitar != "" {
+				fmt.Println("\nIniciar tramitación electrónica: " + t.Tramitar)
+			}
+			return nil
+		}
+		if len(rest) > 0 {
+			return fmt.Errorf("uso: marbella tramites [ver ID]")
+		}
+		items, err := tramites()
 		if err != nil {
 			return err
 		}
-		if o.json {
-			return printJSON(t)
-		}
-		fmt.Printf("%s\n%s\n\nTrámites destacados:\n", t.Aviso, t.URL)
-		for _, d := range t.Destacados {
-			fmt.Println("  - " + d)
-		}
-		fmt.Println("\nÁreas del catálogo:")
-		for _, a := range t.Areas {
-			fmt.Println("  - " + a)
-		}
-		return nil
+		return printItems(filtrar(items, o.q), o)
 	case "cita":
 		return runCita(rest, o)
 	}

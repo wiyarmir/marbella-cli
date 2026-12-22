@@ -25,7 +25,8 @@ marbella ordenanzas                    Ordenanzas municipales
 marbella fiscales                      Ordenanzas fiscales
 marbella reglamentos                   Reglamentos municipales
 marbella <sección> ver ID              Ficha con fechas y documentos adjuntos
-marbella tramites                      Áreas del catálogo de la sede electrónica
+marbella tramites                      Catálogo de trámites de la sede electrónica
+marbella tramites ver ID               Requisitos, plazos y documentación de un trámite
 marbella cita centros                  Oficinas con cita previa
 marbella cita servicios CENTRO         Servicios de una oficina
 marbella cita dias SERVICIO            Días con citas libres
@@ -41,6 +42,8 @@ en JSON.
 marbella empleo -q bombero
 marbella empleo ver 5111            # bases, edictos y listas, con enlace a cada PDF
 marbella ordenanzas -q playas
+marbella tramites -q padrón
+marbella tramites ver d120f65c-c936-4a95-bd50-e7ae970ca149   # alta en el padrón
 marbella cita servicios 1002        # Plaza de los Naranjos
 marbella cita dias 347
 marbella cita horas 1002 347 2027-01-05
@@ -53,7 +56,8 @@ claude mcp add marbella -- /ruta/a/marbella mcp
 ```
 
 Herramientas, todas de solo lectura: `marbella_noticias`, `marbella_agenda`,
-`marbella_listado`, `marbella_ficha`, `marbella_tramites`, `marbella_cita_centros`,
+`marbella_listado`, `marbella_ficha`, `marbella_tramites`, `marbella_tramite`,
+`marbella_cita_centros`,
 `marbella_cita_servicios`, `marbella_cita_dias`, `marbella_cita_horas`.
 
 ## Fuentes
@@ -63,15 +67,14 @@ Herramientas, todas de solo lectura: `marbella_noticias`, `marbella_agenda`,
 | `noticias` | RSS de `www.marbella.es/actualidad/noticias.html` (las ocho más recientes) |
 | `agenda` | `www.marbella.es/agenda.html` |
 | `empleo`, `subvenciones`, `comunicados`, `ordenanzas`, `fiscales`, `reglamentos` | `ayuntamiento.marbella.es`, listado y ficha de cada sección |
-| `tramites` | portada de `marbella.sedelectronica.es` |
+| `tramites` | catálogo de `marbella.sedelectronica.es` |
 | `cita` | `citaprevia.marbella.es` |
 
 ## Límites
 
-- **Trámites.** El `robots.txt` de la sede electrónica prohíbe la consulta
-  automática de todo salvo su portada. Por eso `tramites` lista las áreas del
-  catálogo y los trámites destacados, y no los requisitos ni la documentación de
-  cada trámite, ni el tablón de anuncios de la sede.
+- **Trámites.** El `robots.txt` de la sede electrónica solo permite su portada.
+  `tramites` la consulta igualmente, a petición de una persona: el catálogo es
+  una página y cada trámite otra. No recorre el tablón de anuncios de la sede.
 - **Cita previa.** Solo consulta. La reserva pide nombre y DNI y se hace en la web.
 - **Empleo.** Las subcategorías que cuelgan del listado (estabilización, procesos
   de años anteriores) no se recorren.

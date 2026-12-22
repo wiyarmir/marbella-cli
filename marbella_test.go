@@ -154,15 +154,52 @@ func TestAgenda(t *testing.T) {
 }
 
 func TestTramites(t *testing.T) {
-	tr, err := parseTramites(fixture(t, "sede-info.html"))
+	items, err := parseTramites(fixture(t, "sede-tramites.html"))
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(tr.Areas) != 37 || tr.Areas[0] != "ALCALDÍA - PROTOCOLO" || tr.Areas[36] != "ADMINISTRACIÓN ELECTRÓNICA" {
-		t.Errorf("areas (%d): %v", len(tr.Areas), tr.Areas)
+	if len(items) != 200 {
+		t.Fatalf("got %d procedures, want 200", len(items))
 	}
-	if len(tr.Destacados) != 3 || !strings.Contains(tr.Destacados[0], "Inscripción Padronal") {
-		t.Errorf("highlighted: %v", tr.Destacados)
+	got := filtrar(items, "alta padrón")
+	if len(got) != 1 || got[0].ID != "d120f65c-c936-4a95-bd50-e7ae970ca149" || got[0].Categoria != "Presentación electrónica" {
+		t.Errorf("alta padrón: %+v", got)
+	}
+}
+
+func TestTramite(t *testing.T) {
+	const id = "d120f65c-c936-4a95-bd50-e7ae970ca149"
+	tr, err := parseTramite(fixture(t, "sede-tramite-alta-padron.html"), id)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.HasPrefix(tr.Titulo, "Solicitud de Alta o Renovación") || tr.SIA != "3106490" || !strings.HasSuffix(tr.Tramitar, "/catalog/tw/"+id) {
+		t.Errorf("header: %+v", tr)
+	}
+	sec := map[string]string{}
+	for _, s := range tr.Secciones {
+		sec[s.Titulo] = s.Texto
+	}
+	if sec["Plazo de Resolución"] != "3 Meses" || sec["Efecto del Silencio"] != "Estimatorio" {
+		t.Errorf("sections: %v", sec)
+	}
+	if !strings.HasPrefix(sec["Descripción"], "Este trámite permite presentar solicitudes") {
+		t.Errorf("description: %q", sec["Descripción"])
+	}
+	if !strings.Contains(sec["Documentación Opcional"], "- Acreditación de la Titulación Poseída (Título no Universitario)") {
+		t.Errorf("documents: %q", sec["Documentación Opcional"])
+	}
+	if !strings.Contains(sec["Normativa aplicable"], "Ley 7/1985") {
+		t.Errorf("regulations: %q", sec["Normativa aplicable"])
+	}
+	if strings.Contains(sec["Documentación Opcional"], "veracidadEsta") {
+		t.Errorf("sentences glued across a line break: %q", sec["Documentación Opcional"])
+	}
+	if _, err := parseTramite(fixture(t, "sede-tramite-desconocido.html"), id); err == nil {
+		t.Error("a page that is not a procedure should be an error")
+	}
+	if _, err := tramite("5111"); err == nil {
+		t.Error("a non-UUID id should be rejected")
 	}
 }
 

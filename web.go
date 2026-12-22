@@ -268,43 +268,109 @@ func agenda() ([]Item, error) {
 
 // --- sede electrónica ---
 
-type Tramites struct {
-	Aviso      string   `json:"aviso"`
-	URL        string   `json:"url"`
-	Destacados []string `json:"destacados"`
-	Areas      []string `json:"areas"`
+// The sede's robots.txt disallows everything but its front page. The catalogue
+// is read anyway, one page per question asked by a person: the whole list is a
+// single page and each procedure is one more.
+
+type Apartado struct {
+	Titulo string `json:"titulo"`
+	Texto  string `json:"texto"`
 }
 
-const avisoSede = "La sede electrónica prohíbe en su robots.txt la consulta automática de todo salvo su portada, así que solo se listan las áreas del catálogo y los trámites destacados. Los requisitos y la documentación de cada trámite se consultan en la propia sede."
+type Tramite struct {
+	ID        string     `json:"id"`
+	Titulo    string     `json:"titulo"`
+	SIA       string     `json:"codigo_sia,omitempty"`
+	URL       string     `json:"url"`
+	Tramitar  string     `json:"tramitar,omitempty"`
+	Secciones []Apartado `json:"secciones"`
+}
 
-func parseTramites(html []byte) (*Tramites, error) {
+var uuidRe = regexp.MustCompile(`[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}`)
+
+// parseTramites reads the catalogue: every procedure, alphabetically, with the
+// label the sede puts next to it ("Presentación electrónica", "Plazo finalizado").
+func parseTramites(html []byte) ([]Item, error) {
 	doc, err := goquery.NewDocumentFromReader(bytes.NewReader(html))
 	if err != nil {
 		return nil, err
 	}
-	t := &Tramites{Aviso: avisoSede, URL: baseSede + "/info.0", Destacados: []string{}, Areas: []string{}}
-	// Catalogue links carry an opaque per-session token; the areas are the ones
-	// whose label is written in capitals.
-	doc.Find(`a[href^="?x="]`).Each(func(_ int, a *goquery.Selection) {
-		label := clean(a.Text())
-		switch {
-		case label == "" || label == "Identifícate" || label == "Castellano":
-		case label == strings.ToUpper(label):
-			t.Areas = append(t.Areas, strings.TrimSpace(strings.TrimPrefix(label, "_")))
-		default:
-			t.Destacados = append(t.Destacados, label)
+	items := []Item{}
+	doc.Find("li.c-items-list__item").Each(func(_ int, li *goquery.Selection) {
+		a := li.Find(`a[href*="/catalog/t/"]`).First()
+		href, _ := a.Attr("href")
+		id := uuidRe.FindString(href)
+		if id == "" {
+			return
 		}
+		items = append(items, Item{ID: id, Titulo: clean(a.Text()), Categoria: clean(li.Find(".pill").First().Text()), URL: baseSede + "/catalog/t/" + id})
 	})
-	if len(t.Areas) == 0 {
-		return nil, fmt.Errorf("la portada de la sede no trae el catálogo de trámites")
+	if len(items) == 0 {
+		return nil, fmt.Errorf("la sede no devuelve el catálogo de trámites")
 	}
-	return t, nil
+	return items, nil
 }
 
-func tramites() (*Tramites, error) {
-	body, _, err := get(baseSede + "/info.0")
+func tramites() ([]Item, error) {
+	body, _, err := get(baseSede + "/dossier")
 	if err != nil {
 		return nil, err
 	}
 	return parseTramites(body)
+}
+
+// parseTramite reads a procedure page: each heading of the page becomes a
+// section, and the documents it asks for are listed under theirs with "- ".
+func parseTramite(html []byte, id string) (*Tramite, error) {
+	// Line breaks inside a paragraph would otherwise glue two sentences together.
+	html = bytes.ReplaceAll(html, []byte("<br/>"), []byte(" "))
+	doc, err := goquery.NewDocumentFromReader(bytes.NewReader(html))
+	if err != nil {
+		return nil, err
+	}
+	root := doc.Find(".content_int")
+	t := &Tramite{ID: id, URL: baseSede + "/catalog/t/" + id, Secciones: []Apartado{}}
+	// An unknown id answers 200 with a "página deshabilitada" notice instead.
+	t.Titulo = clean(root.Find(".detail-info h1").First().Text())
+	if t.Titulo == "" {
+		return nil, fmt.Errorf("la sede no tiene un trámite con el identificador %s", id)
+	}
+	t.SIA = clean(root.Find(".detail-info h1").Parent().Find("span").First().Text())
+	if href, ok := root.Find(`a[href*="/catalog/tw/"]`).First().Attr("href"); ok {
+		t.Tramitar = href
+	}
+	var lines []string
+	flush := func() {
+		if n := len(t.Secciones); n > 0 {
+			t.Secciones[n-1].Texto = strings.Join(lines, "\n")
+		}
+		lines = nil
+	}
+	root.Find("h2.c-h3, .c-card-document h2, p, li:not(:has(p))").Each(func(_ int, s *goquery.Selection) {
+		text := clean(s.Text())
+		switch {
+		case text == "":
+		case s.Is("h2.c-h3"):
+			flush()
+			t.Secciones = append(t.Secciones, Apartado{Titulo: text})
+		case len(t.Secciones) == 0:
+		case s.Is("h2"):
+			lines = append(lines, "- "+text)
+		default:
+			lines = append(lines, text)
+		}
+	})
+	flush()
+	return t, nil
+}
+
+func tramite(id string) (*Tramite, error) {
+	if !uuidRe.MatchString(id) || len(id) != 36 {
+		return nil, fmt.Errorf("el identificador de un trámite es el campo id de «marbella tramites», no %q", id)
+	}
+	body, _, err := get(baseSede + "/catalog/t/" + id)
+	if err != nil {
+		return nil, err
+	}
+	return parseTramite(body, id)
 }

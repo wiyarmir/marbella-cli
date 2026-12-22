@@ -26,6 +26,10 @@ type fichaIn struct {
 	ID      string `json:"id" jsonschema:"identificador numérico de la entrada, el campo id del listado"`
 }
 
+type tramiteIn struct {
+	ID string `json:"id" jsonschema:"identificador del trámite, el campo id de marbella_tramites"`
+}
+
 type centroIn struct {
 	Centro string `json:"centro" jsonschema:"id del centro, de marbella_cita_centros"`
 }
@@ -104,9 +108,15 @@ func runMCP() error {
 			return nil, f, err
 		})
 
-	mcp.AddTool(s, tool("marbella_tramites", "Áreas del catálogo de trámites y trámites destacados de la sede electrónica de Marbella. No trae requisitos ni documentación: la sede no permite consultarlos de forma automática."),
-		func(_ context.Context, _ *mcp.CallToolRequest, _ struct{}) (*mcp.CallToolResult, *Tramites, error) {
-			t, err := tramites()
+	mcp.AddTool(s, tool("marbella_tramites", "Catálogo de trámites de la sede electrónica de Marbella (unos 200: padrón, licencias, tributos, vados...). Devuelve el id de cada uno para marbella_tramite."),
+		func(_ context.Context, _ *mcp.CallToolRequest, in buscarIn) (*mcp.CallToolResult, itemsOut, error) {
+			list, err := tramites()
+			return nil, items(list, in.Buscar), err
+		})
+
+	mcp.AddTool(s, tool("marbella_tramite", "Ficha de un trámite de la sede electrónica de Marbella: descripción, requisitos, plazos, efecto del silencio, documentación que hay que aportar y normativa."),
+		func(_ context.Context, _ *mcp.CallToolRequest, in tramiteIn) (*mcp.CallToolResult, *Tramite, error) {
+			t, err := tramite(in.ID)
 			return nil, t, err
 		})
 
