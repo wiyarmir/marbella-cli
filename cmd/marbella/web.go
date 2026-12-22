@@ -272,10 +272,6 @@ func agenda() ([]Item, error) {
 
 // --- sede electrónica ---
 
-// The sede's robots.txt disallows everything but its front page. The catalogue
-// is read anyway, one page per question asked by a person: the whole list is a
-// single page and each procedure is one more.
-
 type Apartado struct {
 	Titulo string `json:"titulo"`
 	Texto  string `json:"texto"`
@@ -377,4 +373,49 @@ func tramite(id string) (*Tramite, error) {
 		return nil, err
 	}
 	return parseTramite(body, id)
+}
+
+// parseTablon reads the sede's notice board: the most recent notices, newest
+// first, each linking to its document.
+func parseTablon(html []byte) ([]Item, error) {
+	doc, err := goquery.NewDocumentFromReader(bytes.NewReader(html))
+	if err != nil {
+		return nil, err
+	}
+	items := []Item{}
+	doc.Find("tr").Each(func(_ int, tr *goquery.Selection) {
+		a := tr.Find(`td.class_name a[href*="/preview-document/"]`).First()
+		href, ok := a.Attr("href")
+		if !ok {
+			return
+		}
+		it := Item{
+			ID:        clean(tr.Find("td.class_folderCode").Text()),
+			Titulo:    clean(tr.Find("td.class_description").Text()),
+			Categoria: clean(tr.Find("td.class_boardCategory").Text()),
+			Etiquetas: clean(tr.Find("td.class_folderName").Text()),
+			Resumen:   clean(a.Text()),
+			URL:       href,
+		}
+		if it.Titulo == "" {
+			it.Titulo = it.Resumen
+		}
+		it.Fecha = clean(tr.Find("td.class_dateFrom").Text())
+		if d, err := time.Parse("02/01/2006", it.Fecha); err == nil {
+			it.Fecha = d.Format("2006-01-02")
+		}
+		items = append(items, it)
+	})
+	if len(items) == 0 {
+		return nil, fmt.Errorf("la sede no devuelve el tablón de anuncios")
+	}
+	return items, nil
+}
+
+func tablon() ([]Item, error) {
+	body, _, err := get(baseSede + "/board")
+	if err != nil {
+		return nil, err
+	}
+	return parseTablon(body)
 }

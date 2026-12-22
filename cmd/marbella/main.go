@@ -39,6 +39,7 @@ const ayuda = `marbella — el Ayuntamiento de Marbella desde la terminal (no of
   marbella <sección> ver ID              Ficha con fechas y documentos adjuntos
   marbella tramites                      Catálogo de trámites de la sede electrónica
   marbella tramites ver ID               Requisitos, plazos y documentación de un trámite
+  marbella tablon                        Tablón de anuncios de la sede: edictos y anuncios recientes
   marbella cita centros                  Oficinas con cita previa
   marbella cita servicios CENTRO         Servicios de una oficina
   marbella cita dias SERVICIO            Días con citas libres
@@ -250,6 +251,12 @@ func run(argv []string) error {
 		return runMCP()
 	case "noticias":
 		items, err := noticias()
+		if err != nil {
+			return err
+		}
+		return printItems(recortar(filtrar(items, o.q), o.limite), o)
+	case "tablon":
+		items, err := tablon()
 		if err != nil {
 			return err
 		}

@@ -36,6 +36,7 @@ go install github.com/wiyarmir/marbella-cli/cmd/marbella@latest
 | `marbella <sección> ver ID` | Una entrada con sus fechas y cada PDF adjunto |
 | `marbella tramites` | Los trámites de la sede electrónica |
 | `marbella tramites ver ID` | Requisitos, plazos, documentación y normativa de un trámite |
+| `marbella tablon` | Edictos y anuncios recientes del tablón de la sede |
 | `marbella cita centros` | Oficinas con cita previa |
 | `marbella cita servicios CENTRO` | Servicios de una oficina |
 | `marbella cita dias SERVICIO` | Días con citas libres |
@@ -63,8 +64,9 @@ Vale para cualquier cliente que lance un servidor por stdio:
 
 En Claude Code: `claude mcp add marbella -- marbella mcp`.
 
-Diez herramientas de solo lectura: `marbella_noticias`, `marbella_agenda`,
+Once herramientas de solo lectura: `marbella_noticias`, `marbella_agenda`,
 `marbella_listado`, `marbella_ficha`, `marbella_tramites`, `marbella_tramite`,
+`marbella_tablon`,
 `marbella_cita_centros`, `marbella_cita_servicios`, `marbella_cita_dias` y
 `marbella_cita_horas`. Los listados devuelven 50 entradas por llamada, con el
 total; `buscar` y `limite` lo ajustan.
@@ -75,14 +77,13 @@ total; `buscar` y `limite` lo ajustan.
 |---|---|
 | `noticias`, `agenda` | `www.marbella.es` |
 | `empleo`, `subvenciones`, `comunicados`, `ordenanzas`, `fiscales`, `reglamentos` | `ayuntamiento.marbella.es` |
-| `tramites` | `marbella.sedelectronica.es` |
+| `tramites`, `tablon` | `marbella.sedelectronica.es` |
 | `cita` | `citaprevia.marbella.es` |
 
 ## Límites
 
 - La cita previa solo se consulta. Reservar pide nombre y DNI y se hace en la web.
-- El `robots.txt` de la sede electrónica solo permite su portada. `tramites` lee
-  el catálogo (una página) y la ficha que se le pida (otra); no recorre nada más.
+- Del tablón de anuncios solo llega la primera página, la más reciente.
 - De empleo no se leen las subcategorías (estabilización, procesos antiguos).
 - Las fechas van como las escribe la fuente («09 Marzo 2026»), salvo las de
   noticias y cita previa, en formato ISO.

@@ -207,6 +207,21 @@ func TestTramite(t *testing.T) {
 	}
 }
 
+func TestTablon(t *testing.T) {
+	items, err := parseTablon(fixture(t, "sede-tablon.html"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	it := items[1]
+	if it.ID != "113075/2026" || it.Fecha != "2026-12-21" || it.Etiquetas != "Licencias de Transporte" || it.Resumen != "ANUNCIO EXAMEN TAXI FEBRERO 2027" ||
+		it.URL != "https://marbella.sedelectronica.es/preview-document/cc88712a-b813-45d3-8b13-1f78395a4100" {
+		t.Errorf("second notice: %+v", it)
+	}
+	if got := filtrar(items, "taxi"); len(got) == 0 {
+		t.Error("search by description found nothing")
+	}
+}
+
 func TestCitaParsers(t *testing.T) {
 	cs, token, err := parseCentros(fixture(t, "cita-solicitud.html"))
 	if err != nil {
@@ -368,8 +383,8 @@ func TestMCPServer(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(tools.Tools) != 10 {
-		t.Errorf("got %d tools, want 10", len(tools.Tools))
+	if len(tools.Tools) != 11 {
+		t.Errorf("got %d tools, want 11", len(tools.Tools))
 	}
 	for _, tl := range tools.Tools {
 		if !strings.HasPrefix(tl.Name, "marbella_") || tl.Description == "" || tl.Annotations == nil || !tl.Annotations.ReadOnlyHint {
