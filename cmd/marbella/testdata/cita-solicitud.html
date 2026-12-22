@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <!-- Meta, title, CSS, favicons, etc. -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="images/favicon.ico" type="image/vnd.microsoft.icon" />
+
+    <title>CIGES | Cita Previa Ayto Marbella</title>
+
+    <link href="js/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="js/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+    <link href="js/select2/select2.min.css" rel="stylesheet">
+    <link href="js/bootstrap-datepicker/css/bootstrap-datepicker.min.css" rel="stylesheet" id="bsdp-css">
+    <link href="js/fullcalendar/fullcalendar.min.css" rel="stylesheet">
+    <link href="js/fullcalendar/fullcalendar.print.css" rel="stylesheet" media="print">
+    <link href="js/icheck/green.css" rel="stylesheet">
+    <link href="js/lightbox2/css/lightbox.min.css" rel="stylesheet">
+    <link href="js/daterangepicker/daterangepicker.css" rel="stylesheet">
+    <link href="js/dropzone/dropzone.min.css" rel="stylesheet">
+    <link href="js/DataTables/datatables.min.css" rel="stylesheet">
+    <link href="js/clockpicker-gh-pages/dist/bootstrap-clockpicker.min.css" rel="stylesheet">
+    <link href="js/wizard-v1.0.2/css/material-bootstrap-wizard.css" rel="stylesheet" />
+    <link href="js/alertifyjs/css/alertify.rtl.css" rel="stylesheet">
+    <link href="js/alertifyjs/css/themes/default.rtl.css" rel="stylesheet">
+    <link href="js/tagsinput/bootstrap-tagsinput.css" rel="stylesheet" />
+    <link href="build/css/custom.css" rel="stylesheet">
+    <!--
+        JAVASCRIPT
+        -->
+    <script src="js/jquery/jquery.min.js"></script>
+    <script src="js/bootstrap/bootstrap.min.js"></script>
+    <script src="js/select2/select2.full.min.js"></script>
+    <script src="js/bootstrap-datepicker/js/bootstrap-datepicker.min.js"></script>
+    <script src="js/bootstrap-datepicker/locales/bootstrap-datepicker.es.min.js" charset="UTF-8"></script>
+    <script src="js/moment/moment-with-locales.min.js"></script>
+    <script src="js/fullcalendar/fullcalendar.min.js"></script>
+    <script src='js/fullcalendar/locale/es.js'></script>
+    <script src="js/fastclick/fastclick.js"></script>
+    <script src="js/icheck/icheck.min.js"></script>
+    <script src="js/lightbox2/lightbox.min.js"></script>
+    <script src="js/chart.js/Chart.min.js"></script>
+    <script src="js/daterangepicker/daterangepicker.js"></script>
+    <script src="js/parsleyjs/parsley.min.js"></script>
+    <script src="js/parsleyjs/es.js"></script>
+    <script src="js/dropzone/dropzone.min.js"></script>
+    <script type="text/javascript">
+        Dropzone.autoDiscover = false;
+    </script>
+    <script src="js/raphael/raphael.min.js"></script>
+    <script src="js/morris.js06/morris.min.js"></script>
+
+    <script src="js/DataTables/datatables.min.js"></script>
+    <script src="js/jquery.cookieBar.min.js"></script>
+    <script src="js/clockpicker-gh-pages/dist/bootstrap-clockpicker.min.js"></script>
+    <script src="js/wizard-v1.0.2/js/jquery.bootstrap.js"></script>
+    <script src="js/wizard-v1.0.2/js/jquery.validate.min.js"></script>
+    <script src="js/push.js-master/push.min.js"></script>
+    <script src="js/alertifyjs/alertify.js"></script>
+    <script src="js/tagsinput/bootstrap-tagsinput.js"></script>
+    <script src="js/mjolnic-bootstrap-colorpicker/dist/js/bootstrap-colorpicker.min.js"></script>
+    </head>
+
+<body class="nav-md">
+    <input type="hidden" name="csrf-token" id="csrf-token" value="ea01f36d12ab160850feae8658a56610">
+    <div class="container body">
+        <div class="main_container">
+            <div class="col-md-3 left_col">
+                <div class="left_col scroll-view">
+                    <div class="navbar nav_title" style="border: 0;">
+                        <center>
+                            <a href="index.php" class="site_title" style="padding:0"><img src="images/custom/logoEntidadNegativo.png" style="max-height:60px;" id="logoCIGES"></a>
+                        </center>
+                    </div>
+                    <div class="clearfix"></div>
+                    <!-- menu profile quick info -->
+                                        <!-- /menu profile quick info -->
+                    <!-- sidebar menu -->
+                    <br />
+                    <div id="sidebar-menu" class="main_menu_side hidden-print main_menu">
+                        <div class="menu_section" style="margin-bottom: 0px; padding-bottom: 0px;">
+                            <div class="center-block text-center">
+                                                            </div>
+                            <ul class="nav side-menu">
+                                <li><a href="index.php"><i class="fa fa-home"></i> Home</a></li>
+                                                                    <li><a href="?seccion=citaPrevia&subSeccion=solicitud"><i class="fa fa-calendar-plus-o"></i> Solicitar cita previa</a></li>
+                                                                                                <li><a><i class="fa fa-info-circle"></i> Información <span class="fa fa-chevron-down"></span></a>
+                                    <ul class="nav child_menu">
+                                        <li><a href="?seccion=citaPrevia&subSeccion=preguntasFrecuentes">Preguntas Frecuentes FAQ</a></li>
+                                    </ul>
+                                </li>
+                                                            </ul>
+                        </div>
+                    </div>
+                    <!-- /sidebar menu -->
+                    <!-- /menu footer buttons -->
+                    <div class="sidebar-footer hidden-small" style="z-index: 50">
+                        <img src="images/logoCIGES.png" class="img-responsive" style="padding:5px;">
+                    </div>
+                    <!-- /menu footer buttons -->
+                </div>
+            </div>
+            <!-- top navigation -->
+            <div class="top_nav">
+                <div class="nav_menu">
+                    <nav>
+                        <div class="nav toggle">
+                            <a id="menu_toggle"><i class="fa fa-bars"></i></a>
+                        </div>
+                        <ul class="nav navbar-nav navbar-right">
+                                                        <li class="" style="min-height: 57px;">
+                                                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+            <!-- /top navigation -->
+            <!-- page content -->
+            <div class="right_col" role="main">
+                <div class="row">
+                    <div class="page-title">
+    <div class="title_left">
+        <h3>Solicitud de Cita Previa</h3>
+    </div>
+</div>
+<div class="clearfix"></div>
+<div class="row">
+    <div class="col-md-12 col-sm-12 col-lg-12 col-xs-12">
+        <div class="x_panel" id="panelPrincipal">
+            <div class="wizard-container" id="wizardPanel">
+                <div class="card wizard-card" data-color="red" id="wizard">
+                    <form id="nuevaCita" data-parsley-validate class="form-horizontal form-label-left">
+                                                <input type="hidden" name="_token" value="ea01f36d12ab160850feae8658a56610" />
+                        <div class="wizard-navigation">
+                            <ul>
+                                <li><a href="#tab_mis_datos" data-toggle="tab">Mis Datos</a></li>
+                                <li><a href="#tab_centro" data-toggle="tab">Centro</a></li>
+                                <li><a href="#tab_servicio" data-toggle="tab">Servicio</a></li>
+                                <li><a href="#tab_horarios" data-toggle="tab">Horarios</a></li>
+                                <li><a href="#tab_confirmacion" data-toggle="tab">Confirmación</a></li>
+                            </ul>
+                        </div>
+                        <div class="tab-content">
+                                                        <!-- DATOS PERSONALES -->
+                            <div class="tab-pane" id="tab_mis_datos">
+                                <div class="row">
+                                                                        <div class="wizard-header">
+                                        <h3 class="wizard-title">
+                                            Asistente de CIGES                                        </h3>
+                                        <h5>Rellene los datos que solicitamos y pulse el botón siguiente</h5>
+                                    </div>
+                                                                        <div class="form-group">
+                                        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="nombre">Nombre y apellidos: <span class="required">*</span></label>
+                                        <div class="col-md-6 col-sm-6 col-xs-12">
+                                            <input type="text" id="nombre" name="nombre" class="form-control col-md-7 col-xs-12" validar="validar" value="">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="mail" id="labelMail">Email: </label>
+                                        <div class="col-md-6 col-sm-6 col-xs-12">
+                                            <input id="mail" class="form-control" type="email" name="mail"  value="">
+                                        </div>
+                                    </div>
+                                                                            <div class="form-group">
+                                            <label class="control-label col-md-3 col-sm-3 col-xs-12" for="dni" id="labelDocumento">DNI/Pasaporte: <span class="required">*</span></label>
+                                            <div class="col-md-3 col-sm-3 col-xs-12">
+                                                <input type="text" id="dni" name="dni" class="form-control" data-parsley-dni="" data-parsley-pattern="[^\s][^\s][^\s]+" data-parsley-pattern-message="Este campo no puede contener espacios" validar="validar" data-parsley-length="[8, 14]" value="">
+                                            </div>
+                                            <div class="col-md-3 col-sm-3 col-xs-12">
+                                                <select id="tipoDocumento" name="tipoDocumento" class="form-control">
+                                                    <option value="DNI">DNI</option>
+                                                    <option value="Otros">Otros</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                                                        <div class="form-group">
+                                        <label class="control-label col-md-3 col-sm-3 col-xs-12" for="movil">Móvil: </label>
+                                        <div class="col-md-6 col-sm-6 col-xs-12">
+                                            <input id="movil" class="form-control" type="text" name="movil" data-parsley-length="[9, 9]" data-parsley-type="digits" data-parsley-length-message="La longitud del campo no es correcta" data-parsley-type-message="Solo se permiten numeros" >
+                                        </div>
+                                    </div>
+                                                                    </div>
+                            </div>
+                            <!-- CENTRO -->
+                            <div class="tab-pane" id="tab_centro">
+                                <h4 class="info-text">Seleccione el centro donde quiere solicitar su cita</h4>
+                                <div class="row">
+                                                                        <div class="form-group col-md-12 col-sm-12 col-xs-12">
+                                        <div style="width: 100%; max-width: 500px;" class="center-block">
+                                            <select class="form-control center-block" id="centro" tabindex="-1" name="centro" validar="validar">
+                                                <option value=""> - Centros disponibles - </option>
+                                                <option value="1001">Oficina de Atención al Ciudadano distrito Nueva Andalucía (Av. Miguel de Cervantes)</option><option value="1002">Oficina de Atención al Ciudadano de Marbella (Plaza de los Naranjos)</option><option value="1003">Oficina de Atención al Ciudadano de San Pedro Alcántara (Plaza de la Iglesia)</option><option value="1004">Oficina de Atención al Ciudadano distrito Las Chapas (Calle Pinsapos)</option><option value="1005">Oficina de Recursos Humanos (Plaza de los Naranjos)</option><option value="1006">Oficina de Gestión Tributaria (Mercado Central)</option><option value="1008">Oficina de Atención al Ciudadano distrito Este (Calle Antonio de Nebrija, 2)</option><option value="1009">Oficina de Atención al Ciudadano distrito Oeste (Palacio de Congresos)</option><option value="1011">Oficina Atención al Ciudadano Centro Cívico Divina Pastora - Plza de la Iglesia</option>                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- SERVICIO -->
+                            <div class="tab-pane" id="tab_servicio">
+                                <div class="row">
+                                    <h4 class="info-text"> Seleccione el servicio al que quiere acceder</h4>
+                                    <div class="table-responsive">
+                                        <table id="tablaServicios" class="table table-striped table-bordered">
+                                            <thead>
+                                                <tr>
+                                                    <th>#</th>
+                                                    <th>Servicio</th>
+                                                    <th>Ubicación</th>
+                                                    <th>Descripción</th>
+                                                    <th>Trámite</th>
+                                                    <th>Información</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="bodyTablaServicios"></tbody>
+                                        </table>
+                                    </div>
+                                    <!--
+                                    <div class="form-group col-md-12 col-sm-12 col-xs-12">
+                                        <label class="control-label" for="idServicio">Servicio: <i class="fa fa-info-circle" aria-hidden="true" data-toggle="modal" data-target=".bs-servicio-modal-sm" style="cursor: pointer; color: #26b99a; "></i></label>
+                                        <div>
+                                            <select class="form-control" id="idServicio" tabindex="-1" style="width: 100%; max-width: 500px;" name="idServicio">
+                                                <option value=""> - Seleccione un centro - </option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-12 col-sm-12 col-xs-12" style="display: none" id="subServicio">
+                                        <label class="control-label" for="idSubServicio">Opción: </label>
+                                        <div>
+                                            <select class="form-control" id="idSubServicio" tabindex="-1" style="width: 100%; max-width: 500px;" name="comentarios">
+                                                <option value=""> - Seleccione una opción - </option>
+                                            </select>
+                                        </div>
+                                    </div>-->
+                                </div>
+                            </div>
+                            <!-- HORARIOS -->
+                            <div class="tab-pane" id="tab_horarios">
+                                <!-- FORMULARIO SERVICIO SOLICITUD -->
+                                <div class="row">
+
+                                </div>
+                                <!-- FORMULARIO HORAS CITAPREVIA -->
+                                <div class="row">
+                                    <div class="col-md-12 col-sm-12 col-lg-12 col-xs-12">
+                                        <h2 id="h2NombreServicio"></h2>
+                                        <table class="table table-bordered">
+                                            <thead>
+                                                <tr>
+                                                    <th>L</th>
+                                                    <th>M</th>
+                                                    <th>X</th>
+                                                    <th>J</th>
+                                                    <th>V</th>
+                                                    <th>S</th>
+                                                    <th>D</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th id="celdaL"></th>
+                                                    <td id="celdaM"></td>
+                                                    <td id="celdaX"></td>
+                                                    <td id="celdaJ"></td>
+                                                    <td id="celdaV"></td>
+                                                    <td id="celdaS"></td>
+                                                    <td id="celdaD"></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="col-md-12 col-xs-12 col-lg-12">
+                                        <p style="font-size:14px;">Dias con citas disponibles</p>
+                                    </div>
+                                    <div class="col-md-2 col-sm-2 col-xs-12 col-lg-2">
+                                        <div class="btn-group btn-group-vertical" data-toggle="buttons" id="capaDias" style="width:100%">
+
+                                        </div>
+                                    </div>
+                                    <div class="col-md-10 col-sm-10 col-xs-12 col-lg-10">
+                                        <div class="btn-group btn-group-vertical" data-toggle="buttons" style="width:100%">
+                                            <div class="loader" id="loader" style="text-align:center; display:none">
+                                                <p>Cargando datos, por favor espere</p>
+                                                <img src="images/loader.gif" />
+                                            </div>
+                                            <div class="accordion" id="accordion" role="tablist" aria-multiselectable="true"></div>
+                                            <!--<table class="table table-bordered">
+                                                <tbody id="tablaHoras">
+                                                    
+                                                </tbody>
+                                            </table>-->
+                                        </div>
+                                    </div>
+                                    <!--
+                                    <div class="form-group col-md-4 col-sm-4 col-xs-12" style="min-height: 90px;">
+                                        <label class="control-label" for="dia">Dia: </label>
+                                        <div>
+                                            <select class="form-control" id="dia" tabindex="-1" style="width: 100%" name="dia" validar="validar">
+                                                <option value="">- Seleccione un servicio -</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div id="capaSOL" style="display: inline">
+                                        <div class="form-group col-md-4 col-sm-4 col-xs-12" style="min-height: 90px;">
+                                            <label class="control-label" for="tramo">Tramo horario: </label>
+                                            <div>
+                                                <select class="form-control" id="tramo" tabindex="-1" style="width: 100%" name="tramo" validar="validar">
+                                                    <option value=""> - Sin citas disponibles para esta configuración - </option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-group col-md-4 col-sm-4 col-xs-6" style="min-height: 90px;">
+                                            <label class="control-label" for="citas">Horas disponibles: </label>
+                                            <div>
+                                                <select class="form-control" id="selectCita" tabindex="-1" style="width: 100%" name="hora" validar="validar">
+                                                    <option value=""> - Sin citas disponibles para esta configuración - </option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    -->
+                                </div>
+                            </div>
+                            <!-- CONFIRMACIÓN -->
+                            <div class="tab-pane" id="tab_confirmacion">
+                                <div class="row">
+                                    <h4 class="info-text"> Revise los datos que aparecen a continuación y pulse el botón aceptar al final de la página para confirmar su cita</h4>
+                                    <div class="row">
+                                        <div class="form-group" id="botonCita">
+                                            <table class="table table-bordered">
+                                                <tbody id="bodyResumen">
+                                                    <tr>
+                                                        <td>Nombre y apellidos</td>
+                                                        <td class="userNombre"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Email</td>
+                                                        <td class="userEmail"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>DNI/Pasaporte</td>
+                                                        <td class="userDNI"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Móvil</td>
+                                                        <td class="userMovil"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Centro</td>
+                                                        <td class="centroNombre"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Servicio</td>
+                                                        <td class="servicioNombre"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Ubicación</td>
+                                                        <td class="servicioUbicacion"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Descripción</td>
+                                                        <td class="servicioDescripcion"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Información</td>
+                                                        <td class="servicioAnexoEmail"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Fecha:</td>
+                                                        <td class="citaDia"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Hora (aproximada):</td>
+                                                        <td class="citaHora"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Cantidad:</td>
+                                                        <td id="divCantidad">
+
+                                                        </td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Recordatorio</td>
+                                                        <td>
+                                                            <select class="form-control" id="recordatorio" tabindex="-1" style="width: 100%" name="recordatorio">
+                                                                <option value="0"> - No quiero ningún recordatorio - </option>
+                                                                <option value="1"> - Recordatorio via email - </option>
+                                                                                                                            </select>
+                                                        </td>
+                                                    </tr>
+                                                                                                                                                        </tbody>
+                                            </table>
+                                            <table class="table table-bordered">
+                                                <thead>
+                                                    <tr>
+                                                        <th colspan="2" id="titleCuestionario" style="text-align:center; text-decoration:underline"></th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="bodyEncuesta"></tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="wizard-footer">
+                            <div class="pull-right">
+                                <button type='button' class='btn btn-next btn-fill btn-primary btn-wd' name='next' value=''><i class="fa fa-caret-right" aria-hidden="true" style="font-size:16px;"></i></button>
+                                <button type='button' id="btAdd" class='btn btn-finish btn-fill btn-success btn-wd' name='finish'><i class="fa ffa fa-check" aria-hidden="true" style="font-size:16px;"></i></button>
+                            </div>
+                            <div class="pull-left">
+                                <button type='button' class='btn btn-previous btn-fill btn-primary btn-wd' name='previous'><i class="fa fa-caret-left" aria-hidden="true" style="font-size:16px;"></i></button>
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div id="confirmacionPanel" style="display:none">
+                <div class="x_title">
+                    <h3 class="green"><i class="fa fa-calendar-plus-o"></i> Cita reservada con éxito </h3>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="form-group" id="botonCita">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <td colspan="2" id="botonComprobantePDF"></td>
+                            </tr>
+                            <tr>
+                                <td>Nombre y apellidos</td>
+                                <td class="userNombre"></td>
+                            </tr>
+                            <tr>
+                                <td>Email</td>
+                                <td class="userEmail"></td>
+                            </tr>
+                            <tr>
+                                <td>DNI/Pasaporte</td>
+                                <td class="userDNI"></td>
+                            </tr>
+                            <tr>
+                                <td>Móvil</td>
+                                <td class="userMovil"></td>
+                            </tr>
+                            <tr>
+                                <td>Centro</td>
+                                <td class="centroNombre"></td>
+                            </tr>
+                            <tr>
+                                <td>Servicio</td>
+                                <td class="servicioNombre"></td>
+                            </tr>
+                            <tr>
+                                <td>Ubicación</td>
+                                <td class="servicioUbicacion"></td>
+                            </tr>
+                            <tr>
+                                <td>Descripción</td>
+                                <td class="servicioDescripcion"></td>
+                            </tr>
+                            <tr>
+                                <td>Información</td>
+                                <td class="servicioAnexoEmail"></td>
+                            </tr>
+                            <tr>
+                                <td>Fecha:</td>
+                                <td class="citaDia"></td>
+                            </tr>
+                            <tr>
+                                <td>Hora (aproximada):</td>
+                                <td class="citaHora"></td>
+                            </tr>
+                            <tr>
+                                <td>Cantidad:</td>
+                                <td class="citaCantidad"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <!--
+        <div class="x_panel" id="panelPrincipal">
+            <form id="nuevaCita" data-parsley-validate class="form-horizontal form-label-left">
+                <div class="clearfix"></div>
+                <div id="capaLE" style="display: none">
+                    <div class="clearfix"></div>
+                    <hr />
+                    <div class="form-group col-md-12 col-sm-12 col-xs-12">
+                        <h5>No quedan citas disponibles para el día seleccionado, puede incluirse en la lista de espera. Si se incluye en la lista de espera una vez quede una cita libre en el rango de horas seleccionado, se le asignara automáticamente y recibirá un correo electrónico con la cita confirmada.</h5>
+                    </div>
+                    <div class="form-group col-md-4 col-sm-4 col-xs-12" style="min-height: 90px;">
+                        <label class="control-label" for="hIni">Hora de inicio <span class="required">*</span></label>
+                        <div class="input-group clockpicker" data-autoclose="true">
+                            <input type="text" name="hIni" id="hIni" class="form-control" value="09:00">
+                            <span class="input-group-addon">
+                                <span class="glyphicon glyphicon-time"></span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="form-group col-md-4 col-sm-4 col-xs-6" style="min-height: 90px;">
+                        <label class="control-label" for="hFin">Hora de fin <span class="required">*</span></label>
+                        <div class="input-group clockpicker" data-autoclose="true">
+                            <input type="text" name="hFin" id="hFin" class="form-control" value="10:00">
+                            <span class="input-group-addon">
+                                <span class="glyphicon glyphicon-time"></span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="form-group col-md-4 col-sm-4 col-xs-6" style="min-height: 90px;">
+                        <label class="control-label" for="citas">Recordatorio de su cita:</label>
+                        <div>
+                            <select class="form-control" id="recordatorio" tabindex="-1" style="width: 100%" name="recordatorio">
+                                <option value="0">No recordar</option>
+                                <option value="1">Via email</option>
+                                                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group" id="botonEspera">
+                        <div class="col-md-12 col-sm-12 col-xs-12">
+                            <button type="button" class="btn btn-success" id="btAdd" style="visibility: visible">Entrar en lista de espera</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-12 col-sm-12 col-xs-12" id="kk">
+
+                    </div>
+                </div>
+            </form>
+        </div>-->
+    </div>
+</div>
+<div class="modal fade loaderCITAS" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">×</span>
+                </button>
+                <h4 class="modal-title" id="myModalLabel">Información sobre el servicio</h4>
+            </div>
+            <div class="modal-body">
+                <p>No quedan citas disponibles para este servicio.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade errorService" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">×</span>
+                </button>
+                <h4 class="modal-title" id="myModalLabel">Información sobre el servicio</h4>
+            </div>
+            <div class="modal-body">
+                <p>Debe seleccionar un servicio.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" tabindex="-1" role="dialog" aria-hidden="true" id="infoModal">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">×</span>
+                </button>
+                <h4 class="modal-title" id="myModalLabel">Información del servicio</h4>
+            </div>
+            <div>
+                <p id="modal-body-info" style="padding:20px"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    var maxCitas = 1;
+    var tipoServicio = 0;
+    var arrayHorasGrupo = new Array();
+    var centroNombre = '';
+    var servicioID = '';
+    var servicioNombre = '';
+    var servicioUbicacion = '';
+    var servicioDescripcion = '';
+    var servicioAnexoEmail = '';
+    var citaDia = '';
+    var citaHora = '';
+    var citaCantidad = '';
+    var respuestaBloqueo = 0;
+    var arrayCuestionarioValidator = [];
+
+    $(document).ready(function() {
+        //EVENTO CARGA DE LISTA BLANCA
+        $("#cargarLB").click(function(e) {
+            e.preventDefault();
+            cargaServicios();
+        });
+        $(this).on('click', '.btn-info-servicio', (data) => {
+            $("#modal-body-info").html(data.target.title);
+            $("#infoModal").modal("show");
+        });
+        //EVENTO SELECCION DE CAMPUS
+        $("#campus").change(function() {
+            $.ajax({
+                url: 'modules/ajaxCentrosCampus.php',
+                type: 'POST',
+                data: 'idCampus=' + $("#campus").val(),
+                dataType: 'json',
+                success: function(json) {
+                    $('#centro').find('option').remove().end().append('<option value="">- Centros disponibles -</option>');
+                    $.each(json, function(i, value) {
+                        $('#centro').append($('<option>').text(value.nombre).attr('value', value.id));
+                    });
+                }
+            });
+        });
+        //EVENTO SELECCION DE CENTRO
+        $("#centro").change(function() {
+            centroNombre = $("#centro option:selected").text();
+            cargaServicios();
+        });
+        $("body").on("change", "input[type=radio][name=hora]:radio", (data) => {
+            citaHora = data.currentTarget.value;
+            citaCantidad = data.target.getAttribute("cantidad");
+            $.ajax({
+                url: 'modules/ajaxBloqueaCita.php',
+                type: 'POST',
+                data: 'idServicio=' + servicioID + '&fecha=' + citaDia + '&hora=' + citaHora + '&dni=' + $("#dni").val() + '&mail=' + $("#mail").val() + '&_token=' + $("#csrf-token").val(),
+                dataType: 'json',
+                success: function(json) {
+                    if (json.response == 0) {
+                        alertify.alert('<spam style="margin-left:50px;">Cita bloqueada</spam>', 'Cita bloqueada por otro usuario, por favor seleccione otra.');
+                        $("input[type=radio][name=hora]:checked").parent().remove();
+                    } else if (json.response == 1) {
+                        if (json.citas_restantes > 0) {
+                            let citas_restantes_aux = json.citas_restantes;
+                            if (citaCantidad < json.citas_restantes) {
+                                citas_restantes_aux = citaCantidad;
+                            }
+                            $("#divCantidad").empty();
+                            var sel = $('<select name="cantidad" id="cantidad" class="form-control">').appendTo('#divCantidad');
+                            for (let i = 1; i <= citas_restantes_aux; i++) {
+                                sel.append($("<option>").attr('value', i).text(i));
+                            }
+                            $('#btAdd').attr("disabled", false);
+                        } else {
+                            $("#divCantidad").empty();
+                            $('#btAdd').attr("disabled", true);
+                            $("#divCantidad").html('<span style="color:red">No puede sacar citas para este servicio, ha sobrepasado su limite</span>');
+                        }
+
+                    }
+                },
+                error: function(json) {
+                    console.log(json);
+                }
+            });
+        });
+        //EVENTO SELECCION DE SERVICIO
+        $("body").on("change", "input[type=radio][name=dia]:radio", function() {
+            loaderState(true);
+            $("#accordion").empty();
+            citaDia = this.value;
+            $(".btn-next").prop("disabled", true);
+            $(".btn-next").html('Cargando datos, por favor espere...');
+            $("#capaSOL").css("display", "inline");
+            $("#capaLE").css("display", "none");
+            $.ajax({
+                url: 'modules/ajaxCitaServicioFecha.php',
+                type: 'POST',
+                data: 'idCentro=' + $("#centro").val() + '&idServicio=' + $("input[name='idServicio']:checked").val() + '&dia=' + this.value,
+                dataType: 'json',
+                success: function(json) {
+                    var tramos = new Array();
+                    var cuenta = 1;
+                    var cuentaTramos = 0;
+                    var horasTramo = 0;
+                    var cuentaHoras = 0;
+                    if (json.length != "0") {
+                        arrayHorasGrupo = [];
+                        arrayCuentaGrupo = [];
+                        $.each(json, function(i, value) {
+                            if (value.cantidad > 0) {
+                                var hora = value.hora.split(':');
+                                if (cuenta == 1) {
+                                    tramos.push(hora[0]);
+                                    cuentaTramos++;
+                                    cuenta++;
+                                }
+                                if ($.inArray(hora[0], tramos) == -1) {
+                                    tramos.push(hora[0]);
+                                    cuentaTramos++;
+                                    horasTramo = value.cantidad;
+                                } else {
+                                    horasTramo += value.cantidad;
+                                }
+                                if (value.cantidad > 0) {
+                                    arrayHorasGrupo.push(value.hora);
+                                    arrayCuentaGrupo.push(value.cantidad);
+                                }
+                            }
+                        });
+                        var horaFin = parseInt(tramos[cuentaTramos - 1]) + 1;
+                    } else {
+                        if ($.servicioActual.listaEspera == "1") {
+                            $("#capaSOL").css("display", "none");
+                            $("#capaLE").css("display", "inline");
+                        } else {
+                            $("#accordion").empty();
+                            $("#capaSOL").css("display", "inline");
+                            $("#capaLE").css("display", "none");
+                        }
+                    }
+                    for (var i = 0; i < tramos.length; i++) {
+                        var cuentaHoras = 0;
+                        cadenaFila = '';
+                        $.each(arrayHorasGrupo, function(j, value2) {
+                            hora = value2.split(":");
+                            if (hora[0] === tramos[i]) {
+                                cadenaFila += ' <label class="btn btn-dark" style="font-size:11px; margin:5px;"><input type="radio" class="sr-only" id="hora" name="hora" value="' + value2.substr(0, 5) + '" cantidad="' + arrayCuentaGrupo[i] + '" validar="validar"> ' + value2.substr(0, 5) + ' (' + arrayCuentaGrupo[i] + ')</label>';
+                                cuentaHoras++;
+                            }
+                        });
+                        var tramofinal = 0;
+                        if (typeof tramos[i + 1] === 'undefined') {
+                            tramofinal = parseInt(tramos[i]) + 1;
+                        } else {
+                            tramofinal = tramos[i + 1];
+                        }
+                        cabeceraFila = '<div class="panel"><a class="panel-heading collapsed" role="tab" id="heading' + i + '" data-toggle="collapse" data-parent="#accordion" href="#collapse' + i + '" aria-expanded="false" aria-controls="collapse' + i + '">' + tramos[i] + ':00 - ' + tramofinal + ':00' + ' (' + cuentaHoras + ')</a><div id="collapse' + i + '" class="panel-collapse collapse" role="tabpanel" aria-labelledby="heading' + i + '" aria-expanded="false"><div class="panel-body">'
+                        cadenaFila += '</div></div></div>';
+                        $("#accordion").append(cabeceraFila + cadenaFila);
+                        loaderState(false);
+                    }
+                }
+            });
+            $(".btn-next").prop("disabled", false);
+            $(".btn-next").html('Continuar');
+        });
+        //TIPO DE DOCUMENTO DNI U OTROS
+        $("#tipoDocumento").change(function() {
+            $("#labelDocumento").html($("#tipoDocumento option:selected").text() + ': *');
+        });
+        //VALIDATOR SACA CITA
+        window.Parsley.addValidator('dni', {
+            validateString: function(value) {
+                if ($("#tipoDocumento").val() == "DNI") {
+                    return validaNIF(value);
+                } else {
+                    return true;
+                }
+            },
+            messages: {
+                es: 'El dni no es correcto'
+            }
+        });
+        $('#btAdd').on('click', function() {
+
+            if ($("#disponible").attr('validar') === 'validar') {
+                $("#disponible").attr('required', 'required');
+            }
+            $.each(arrayCuestionarioValidator, function(index, value) {
+                if ($("#" + value).attr('validar') === 'validar') {
+                    $("#" + value).attr('required', 'required');
+                }
+            });
+
+            $('#nuevaCita').parsley().validate();
+            validateFront();
+
+        });
+        var validateFront = function() {
+            if (true === $('#nuevaCita').parsley().isValid()) {
+                $('.bs-callout-info').removeClass('hidden');
+                $('.bs-callout-warning').addClass('hidden');
+                $('#btAdd').attr("disabled", true);
+                $('#btAdd').html('Cargando datos, por favor espere...');
+                alertify.confirm('<spam style="margin-left:50px;">Confirmar solicitud de cita previa</span>', 'Pulse OK para confirmar la solicitud o CANCEL si desea realizar cambios sobre su cita',
+                    function() {
+                        $.ajax({
+                            type: "POST",
+                            url: "modules/ajaxInsertaCita.php",
+                            data: $("#nuevaCita").serialize(), // Adjuntar los campos del formulario enviado.
+                            dataType: 'json',
+                            success: function(data) {
+                                if (data.cod_error == 0 && data.tipo == 1) {
+                                    alertify.alert('<spam style="margin-left:50px;">Cita cargada correctamente.</spam>', 'La cita se ha cargado correctamente, recibirá un correo electronico de confirmación con su cita.   ');
+                                    $("#wizardPanel").hide();
+                                    $("#confirmacionPanel").show();
+                                    $("#botonComprobantePDF").html('<a href="libPHP/generaPDF.php?cit=' + data.pdf + '"><button type="button" class="btn btn-success"><i class="fa fa-file-pdf-o"></i> Descargar comprobante en PDF. </button></a>');
+                                } else if (data.cod_error == 2) {
+                                    alertify.alert('<spam style="margin-left:50px;">Error al cargar la cita</spam>', 'Ya tiene una cita reservada para este servicio, si quiere solicitar otra deberá cancelar la obtenida anteriormente desde su correo electrónico.  ');
+                                    $('#btAdd').attr("disabled", false);
+                                    $('#btAdd').html("Aceptar cita");
+                                } else if (data.cod_error == 3) {
+                                    alertify.alert('<spam style="margin-left:50px;">Error al cargar la cita</spam>', 'Ya tiene una cita reservada para este servicio, si quiere solicitar otra deberá cancelar la obtenida anteriormente desde su correo electrónico.  ');
+                                    $('#btAdd').attr("disabled", false);
+                                    $('#btAdd').html("Aceptar cita");
+                                } else if (data.cod_error == 1) {
+                                    alertify.alert('<spam style="margin-left:50px;">Error al cargar la cita</spam>', 'Ocurrio un error al insertar la cita, por favor intentelo mas tarde.<br />Disculpe las molestias.  ');
+                                    $('#btAdd').attr("disabled", false);
+                                    $('#btAdd').html("Aceptar cita");
+                                } else if (data.cod_error == 0 && data.tipo == 2) {
+                                    alertify.alert('<spam style="margin-left:50px;">Cita cargada correctamente.</spam>', 'Su solicitud ha sido recibida correctamente, cuando le asignen una cita recibirá un correo electrónico con la confirmación.  ');
+                                    $("#panelPrincipal").html('<div class="x_title"><h3 class="green"><i class="fa fa-calendar-plus-o"></i> Cita cargada correctamente.</h3><div class="clearfix"></div></div><p>Su solicitud ha sido recibida correctamente, cuando le asignen una cita recibirá un correo electrónico con la confirmación.</a>');
+                                } else if (data.cod_error == 4) {
+                                    alertify.alert('<spam style="margin-left:50px;">Error al cargar la cita</spam>', 'No se ha podido enviar el correo electrónico intentelo de nuevo mas tarde  ');
+                                    $('#btAdd').attr("disabled", false);
+                                    $('#btAdd').html("Aceptar cita");
+                                }
+                            }
+                        });
+                    },
+                    function() {
+                        $('#btAdd').attr("disabled", false);
+                        $('#btAdd').html('<i class="fa ffa fa-check" aria-hidden="true" style="font-size:16px;"></i>');
+                    });
+            } else {
+                $('.bs-callout-info').addClass('hidden');
+                $('.bs-callout-warning').removeClass('hidden');
+            }
+        };
+        //VALIDATOR LISTA DE ESPERA
+        $('#botonEspera .btn').on('click', function() {
+            $('#nuevaCita').parsley().validate();
+            validateFrontEspera();
+        });
+        var validateFrontEspera = function() {
+            if (true === $('#nuevaCita').parsley().isValid()) {
+                $('.bs-callout-info').removeClass('hidden');
+                $('.bs-callout-warning').addClass('hidden');
+                $('#btAdd').attr("disabled", true);
+                $('#btAdd').html('Cargando datos, por favor espere...');
+                alertify.confirm('<spam style="margin-left:50px;">Confirmar solicitud de entrada en lista de espera</span>', 'Pulse aceptar para confirmar la solicitud o cancelar si desea realizar cambios sobre su petición',
+                    function() {
+                        $.ajax({
+                            type: "POST",
+                            url: "modules/ajaxInsertaListaEspera.php",
+                            data: $("#nuevaCita").serialize(), // Adjuntar los campos del formulario enviado.
+                            success: function(data) {
+                                alertify.alert('<spam style="margin-left:50px;">Se le ha incluido en la lista de espera</spam>', 'Una vez quede una cita libre en el rango de horas seleccionado, se le asignara automáticamente y recibirá un correo electrónico con la cita confirmada.  ');
+                                $("#panelPrincipal").html('<div class="x_title"><h3 class="green"><i class="fa fa-calendar-plus-o"></i> Se le ha incluido en la lista de espera</h3><div class="clearfix"></div></div><p>Una vez quede una cita libre en el rango de horas seleccionado, se le asignara automáticamente y recibirá un correo electrónico con la cita confirmada.');
+                            }
+                        });
+                    },
+                    function() {
+                        $('#btAdd').attr("disabled", false);
+                        $('#btAdd').html("Aceptar cita");
+                    });
+            } else {
+                $('.bs-callout-info').addClass('hidden');
+                $('.bs-callout-warning').removeClass('hidden');
+            }
+        };
+    });
+    var sanitizeHTML = function (str) {
+        return str.replace(/[^\w. ]/gi, function (c) {
+            return '&#' + c.charCodeAt(0) + ';';
+        });
+    };
+    function setResumen() {
+        $(".centroNombre").html(centroNombre);
+        $(".servicioNombre").html(servicioNombre);
+        $(".servicioUbicacion").html(servicioUbicacion);
+        $(".servicioDescripcion").html(servicioDescripcion);
+        $(".servicioAnexoEmail").html(servicioAnexoEmail.nl2br());
+        $(".citaDia").html(sanitizeHTML(citaDia));
+        $(".citaHora").html(sanitizeHTML(citaHora));
+        $(".citaCantidad").html(sanitizeHTML(citaCantidad));
+        $(".userNombre").html(sanitizeHTML($("#nombre").val()));
+        $(".userEmail").html(sanitizeHTML($("#mail").val()));
+        $(".userDNI").html(sanitizeHTML($("#dni").val()));
+        $(".userMovil").html(sanitizeHTML($("#movil").val()));
+    }
+
+    function validaNIF(dni) {
+        var numero
+        var letr
+        var letra
+        var expresion_regular_dni
+        expresion_regular_dni = /^\d{8}[a-zA-Z]$/;
+        if (expresion_regular_dni.test(dni) == true) {
+            numero = dni.substr(0, dni.length - 1);
+            letr = dni.substr(dni.length - 1, 1);
+            numero = numero % 23;
+            letra = 'TRWAGMYFPDXBNJZSQVHLCKET';
+            letra = letra.substring(numero, numero + 1);
+            if (letra != letr.toUpperCase()) {
+                return false;
+            } else {
+                return true;
+            }
+        } else {
+            return false;
+        }
+    }
+
+    function actualizaHoras() {
+        if ($("input[name='idServicio']").is(':checked') == true) {
+            servicioID = $("input[name='idServicio']:checked").attr('value');
+            servicioNombre = $("input[name='idServicio']:checked").attr('nombre');
+            servicioUbicacion = $("input[name='idServicio']:checked").attr('ubicacion');
+            servicioDescripcion = $("input[name='idServicio']:checked").attr('descripcion');
+            servicioAnexoEmail = $("input[name='idServicio']:checked").attr('anexo_email');
+
+            $.ajax({
+                url: 'modules/ajaxInfoServicio.php',
+                type: 'POST',
+                data: 'idServicio=' + $("input[name='idServicio']:checked").val(),
+                dataType: 'json',
+                success: function(json) {
+                    $("#h2NombreServicio").html('<h2 style="font-size:14px;"> Horario del servicio [' + json.nombre + ' - ' + json.descripcion + ' - ' + json.ubicacion + ']</h2>');
+                    if (json.tipoJornadaL == 0) {
+                        $("#celdaL").html('<i class="fa fa-times-circle-o" aria-hidden="true" style="color:#ff0000"></i>');
+                    } else {
+                        $("#celdaL").html('<i class="fa fa-check-circle-o" aria-hidden="true" style="color:#5cb85c"></i> ' + json.haL.substr(0, 5) + ' - ' + json.hcL.substr(0, 5));
+                    }
+                    if (json.tipoJornadaM == 0) {
+                        $("#celdaM").html('<i class="fa fa-times-circle-o" aria-hidden="true" style="color:#ff0000"></i>');
+                    } else {
+                        $("#celdaM").html('<i class="fa fa-check-circle-o" aria-hidden="true" style="color:#5cb85c"></i> ' + json.haM.substr(0, 5) + ' - ' + json.hcM.substr(0, 5));
+                    }
+                    if (json.tipoJornadaX == 0) {
+                        $("#celdaX").html('<i class="fa fa-times-circle-o" aria-hidden="true" style="color:#ff0000"></i>');
+                    } else {
+                        $("#celdaX").html('<i class="fa fa-check-circle-o" aria-hidden="true" style="color:#5cb85c"></i> ' + json.haX.substr(0, 5) + ' - ' + json.hcX.substr(0, 5));
+                    }
+                    if (json.tipoJornadaJ == 0) {
+                        $("#celdaJ").html('<i class="fa fa-times-circle-o" aria-hidden="true" style="color:#ff0000"></i>');
+                    } else {
+                        $("#celdaJ").html('<i class="fa fa-check-circle-o" aria-hidden="true" style="color:#5cb85c"></i> ' + json.haJ.substr(0, 5) + ' - ' + json.hcJ.substr(0, 5));
+                    }
+                    if (json.tipoJornadaV == 0) {
+                        $("#celdaV").html('<i class="fa fa-times-circle-o" aria-hidden="true" style="color:#ff0000"></i>');
+                    } else {
+                        $("#celdaV").html('<i class="fa fa-check-circle-o" aria-hidden="true" style="color:#5cb85c"></i> ' + json.haV.substr(0, 5) + ' - ' + json.hcV.substr(0, 5));
+                    }
+                    if (json.tipoJornadaS == 0) {
+                        $("#celdaS").html('<i class="fa fa-times-circle-o" aria-hidden="true" style="color:#ff0000"></i>');
+                    } else {
+                        $("#celdaS").html('<i class="fa fa-check-circle-o" aria-hidden="true" style="color:#5cb85c"></i> ' + json.haS.substr(0, 5) + ' - ' + json.hcS.substr(0, 5));
+                    }
+                    if (json.tipoJornadaD == 0) {
+                        $("#celdaD").html('<i class="fa fa-times-circle-o" aria-hidden="true" style="color:#ff0000"></i>');
+                    } else {
+                        $("#celdaD").html('<i class="fa fa-check-circle-o" aria-hidden="true" style="color:#5cb85c"></i> ' + json.haD.substr(0, 5) + ' - ' + json.hcD.substr(0, 5));
+                    }
+                    $.servicioActual = json;
+                }
+            });
+            loaderState(true);
+            $.ajax({
+                url: 'modules/ajaxFechasServicios.php',
+                type: 'POST',
+                data: 'idServicio=' + $("input[name='idServicio']:checked").val(),
+                dataType: 'json',
+                success: function(json) {
+                    $(".btn-next").prop("disabled", true);
+                    $(".btn-next").html('Cargando datos, por favor espere...');
+                    var cuentaDias = 0;
+                    $("#capaDias").empty();
+                    $.each(json, function(i, value) {
+                        $("#capaDias").append('<label class="btn btn-primary col-md-12" style="font-size:11px"><input type="radio" class="sr-only" id="dia" name="dia" value="' + value + '" validar="validar">' + value + '</label>')
+                        cuentaDias++;
+                    });
+                    if (cuentaDias == 0) {
+                        $(".loaderCITAS").modal('toggle');
+                    }
+                    $(".btn-next").prop("disabled", false);
+                    $(".btn-next").html('Continuar');
+                    loaderState(false);
+                }
+            });
+            $.ajax({
+                url: 'modules/ajaxSubServicios.php',
+                type: 'POST',
+                data: 'idServicio=' + $("input[name='idServicio']:checked").val(),
+                dataType: 'json',
+                success: function(json) {
+                    if (json.length > 0) {
+                        $("#subServicio").css("display", "inherit");
+                    } else {
+                        $("#subServicio").css("display", "none");
+                    }
+                    $('#idSubServicio').empty();
+                    $('#idSubServicio').append($('<option>').text("- Selecciona una opción -").attr('value', ""));
+                    $.each(json, function(i, value) {
+                        $('#idSubServicio').append($('<option>').text(value).attr('value', value));
+                    });
+                }
+            });
+            $.ajax({
+                url: 'modules/ajaxServiciosAtencion.php',
+                type: 'POST',
+                data: 'idServicio=' + $("input[name='idServicio']:checked").val(),
+                dataType: 'json',
+                success: function(json) {
+
+                    $("#capaComentario").empty();
+
+                    if (json.length > 0) {
+                        let select = '<select class="form-control" id="comentarios" tabindex="-1" style="width: 100%" name="comentarios">';
+                        select += '<option value=""> -- Selecciona una opción --</option>';
+                        $.each(json, function(index, value) {
+                            select += '<option value="' + value + '"> ' + value + '</option>';
+                        });
+                        select += '</select>';
+                        $("#capaComentario").append(select);
+                    } else $("#capaComentario").append('<input id="comentarios" class="form-control" type="text" name="comentarios" maxlength="1000">');
+                }
+            });
+            $.ajax({
+                url: 'modules/ajaxGetPreguntasServicio.php',
+                type: 'GET',
+                data: 'id=' + $("input[name='idServicio']:checked").val(),
+                dataType: 'json',
+                success: function(json) {
+                    $("#bodyEncuesta").empty();
+                    $("#titleCuestionario").empty();
+                    $.each(json, (index, value) => {
+                        arrayCuestionarioValidator.push('cuestionario_' + value.id);
+                        $("#titleCuestionario").html('<span style="text-align:center">Cuestionario de la cita</span>');
+                        if (value.obligatoria == 1) txtObligatoria = 'validar="validar"';
+                        else txtObligatoria = '';
+                        switch (parseInt(value.tipo)) {
+                            case 1:
+                                textoInput = '<select class="form-control" name="cuestionario_' + value.id + '" id="cuestionario_' + value.id + '" ' + txtObligatoria + '>';
+                                textoInput = textoInput + '<option value="">- Selecciona una opción -</option>';
+                                for (let i = 0; i <= value.rango_tipo_1; i++) {
+                                    textoInput = textoInput + '<option value="' + i + '">' + i + '</option>';
+                                }
+                                textoInput = textoInput + '</select>';
+                                break;
+                            case 2:
+                                textoInput = '<select class="form-control" name="cuestionario_' + value.id + '" id="cuestionario_' + value.id + '" ' + txtObligatoria + '><option value="">- Selecciona una opción -</option><option value="SI">SI</option><option value="NO">NO</option></select>';
+                                break;
+                            case 3:
+                                textoInput = '<select class="form-control" name="cuestionario_' + value.id + '" id="cuestionario_' + value.id + '" ' + txtObligatoria + '>';
+                                textoInput = textoInput + '<option value="">- Selecciona una opción -</option>';
+                                for (let i = 0; i < value.respuestas.length; i++) {
+                                    textoInput = textoInput + '<option value="' + value.respuestas[i].respuesta + '">' + value.respuestas[i].respuesta + '</option>';
+                                }
+                                textoInput = textoInput + '</select>';
+                                break;
+                            case 4:
+                                textoInput = '';
+                                for (let i = 0; i < value.respuestas.length; i++) {
+                                    textoInput = textoInput + '<input type="checkbox" value="' + value.respuestas[i].respuesta + '" name="cuestionario_' + value.id + '[]" data-parsley-required="false"> <label>' + value.respuestas[i].respuesta + '</label><br>';
+                                }
+                                break;
+                            case 5:
+                                textoInput = '<input type="text" class="form-control" name="cuestionario_' + value.id + '" id="cuestionario_' + value.id + '" ' + txtObligatoria + ' />';
+                                break;
+                        }
+                        $("#bodyEncuesta").append('<tr><td>' + value.pregunta + '</td><td>' + textoInput + '</td></tr>');
+                    });
+                }
+            });
+        } else {
+            $(".errorService").modal('toggle');
+        }
+    }
+
+    function cargaServicios() {
+
+        $(".btn-next").prop("disabled", true);
+        $(".btn-next").html('Cargando datos, por favor espere...');
+
+        $("#bodyTablaServicios").empty();
+        $.ajax({
+            url: 'modules/ajaxServiciosCentro.php',
+            type: 'POST',
+            data: 'idCentro=' + $("#centro").val() + '&dni=' + $("#dni").val() + '&mail=' + $("#mail").val() + '&_token=' + $("#csrf-token").val(),
+            dataType: 'json',
+            success: function(json) {
+                if (json.length > 0) {
+                    $.each(json, function(i, value) {
+                        cadenaOpciones = '';
+                        anexo_email = '';
+                        if (value.listaBlanca == "1") cadenaOpciones += ' <span class="btn btn-success btn-xs createdA" style="margin:0px;" aria-hidden="true" data-toggle="tooltip" data-placement="top" title="Este servicio solo es visible para los usuarios que estan dados de alta en la lista blanca. Vd. peude solicitar cita si quedan disponibles."><i class="fa fa-tag"></i></span>';
+                        if (value.listaEspera == "1") cadenaOpciones += ' <span class="btn btn-warning btn-xs createdA" style="margin:0px;" aria-hidden="true" data-toggle="tooltip" data-placement="top" title="Este servicio tiene habilitada una lista de espera, si no quedan citas disponibles, podrá solicitar la entrada dicha lista. Recibirá un correo si se le asigna alguna cita"><i class="fa fa-tags"></i></span>';
+                        if (value.tipoSolicitud == "1") cadenaOpciones += ' <span class="btn btn-danger btn-xs createdA" style="margin:0px;" aria-hidden="true" data-toggle="tooltip" data-placement="top" title="El servicio no tiene horas prefijadas que pueda seleccionar, deberá cumplimentar los datos y quedará en espera de que le asignen una cita desde el centro. Cuando la cita le sea asignada recibirá un correo electrónico con su cita."><i class="fa fa-paper-plane"></i></span>';
+                        if (value.anexo_email != "") anexo_email = ' <span class="btn btn-success btn-xs btn-info-servicio" style="margin:0px;" aria-hidden="true" title="' + nl2br(value.anexo_email) + '"><i class="fa fa-info-circle" title="' + nl2br(value.anexo_email) + '"></i></span>';
+                        $('#bodyTablaServicios').append('<tr><td style="text-align:center"><label class="container-radio"><input type="radio" class="flat" name="idServicio" value="' + value.id + '" validar="validar" tipoSolicitud="' + value.tipoSolicitud + '" nombre="' + value.nombre + '" ubicacion="' + value.ubicacion + '" descripcion="' + value.descripcion + '" anexo_email="' + value.anexo_email + '"><span class="checkmark"></span></label></td><td>' + value.nombre + '</td><td>' + value.ubicacion + '</td><td>' + value.descripcion + '</td><td>' + value.grupo + '</td><td>' + cadenaOpciones + anexo_email + '</td></tr>');
+                    });
+                    $(".btn-next").prop("disabled", false);
+                    $(".btn-next").html('Continuar');
+                } else {
+                    $(".btn-next").hide();
+                    $(".btn-next").prop("disabled", false);
+                    $(".btn-next").html('<i class="fa fa-caret-right" aria-hidden="true" style="font-size:16px"></i>');
+                    alertify.alert('<span style="margin-left:50px">Información de servicios</span>', 'No tiene servicios disponibles');
+                }
+            }
+        });
+        $.ajax({
+            url: 'modules/ajaxConfigTotem.php',
+            type: 'POST',
+            data: 'id=' + $("#centro").val(),
+            success: function(data) {
+                if (data.trim() == "0") {
+                    $("#mail").removeAttr("required");
+                    $("#labelMail").html('Email:');
+                } else {
+                    $("#mail").attr("required", "required");
+                    $("#labelMail").html('Email: <span class="required">*</span>');
+                }
+            }
+        });
+    }
+    //WIZARD
+    var searchVisible = 0;
+    var transparent = true;
+    var mobile_device = false;
+    $(document).ready(function() {
+        $.material.init();
+        /*  Activate the tooltips      */
+        $('[rel="tooltip"]').tooltip();
+        // Wizard Initialization
+        $('.wizard-card').bootstrapWizard({
+            'tabClass': 'nav nav-pills',
+            'nextSelector': '.btn-next',
+            'previousSelector': '.btn-previous',
+            onNext: function(tab, navigation, index) {
+                if (!controlValidator(index)) {
+                    return false
+                };
+                if ($('input[name=idServicio]:checked').attr('tipoSolicitud') == "1" && index == "3") {
+                    $('.wizard-card').bootstrapWizard('show', 3);
+                    setResumen();
+                    $(".citaDia").html('Le enviaremos su cita proximamente');
+                    $(".citaHora").html('Le enviaremos su cita proximamente');
+                    $(".citaCantidad").html('Le enviaremos su cita proximamente');
+                }
+                if (index == "4") setResumen();
+            },
+            onPrevious: function(tab, navigation, index) {
+                if (index == 0) $("#centro").val("");
+                if ($('input[name=idServicio]:checked').attr('tipoSolicitud') == "1" && index == "3") {
+                    $('.wizard-card').bootstrapWizard('show', 3);
+                    setResumen();
+                }
+            },
+            onInit: function(tab, navigation, index) {
+                //check number of tabs and fill the entire row
+                var $total = navigation.find('li').length;
+                var $wizard = navigation.closest('.wizard-card');
+
+                $first_li = navigation.find('li:first-child a').html();
+                $moving_div = $('<div class="moving-tab">' + $first_li + '</div>');
+                $('.wizard-card .wizard-navigation').append($moving_div);
+
+                refreshAnimation($wizard, index);
+
+                $('.moving-tab').css('transition', 'transform 0s');
+            },
+            onTabClick: function(tab, navigation, index) {
+                return false;
+            },
+            onTabShow: function(tab, navigation, index) {
+                var $total = navigation.find('li').length;
+                var $current = index + 1;
+
+                var $wizard = navigation.closest('.wizard-card');
+
+                // If it's the last tab then hide the last button and show the finish instead
+                if ($current >= $total) {
+                    $($wizard).find('.btn-next').hide();
+                    $($wizard).find('.btn-finish').show();
+                } else {
+                    $($wizard).find('.btn-next').show();
+                    $($wizard).find('.btn-finish').hide();
+                }
+
+                button_text = navigation.find('li:nth-child(' + $current + ') a').html();
+
+                setTimeout(function() {
+                    $('.moving-tab').text(button_text);
+                }, 150);
+
+                var checkbox = $('.footer-checkbox');
+
+                if (!index == 0) {
+                    $(checkbox).css({
+                        'opacity': '0',
+                        'visibility': 'hidden',
+                        'position': 'absolute'
+                    });
+                } else {
+                    $(checkbox).css({
+                        'opacity': '1',
+                        'visibility': 'visible'
+                    });
+                }
+                refreshAnimation($wizard, index);
+            }
+        });
+        $('.set-full-height').css('height', 'auto');
+
+    });
+    $(window).resize(function() {
+        $('.wizard-card').each(function() {
+            $wizard = $(this);
+            index = $wizard.bootstrapWizard('currentIndex');
+            refreshAnimation($wizard, index);
+            $('.moving-tab').css({
+                'transition': 'transform 0s'
+            });
+        });
+    });
+
+    function loaderState(estate) {
+
+        (estate == true) ? $("#loader").css("display", "block"): $("#loader").css("display", "none");
+    }
+
+    function controlValidator(index) {
+
+        $("#nombre").removeAttr('required');
+        $("#mail").removeAttr('required');
+        $("#tipoDocumento").removeAttr('required');
+        $("#dni").removeAttr('required');
+        $("#campus").removeAttr('required');
+        $("#centro").removeAttr('required');
+        $("input[name='idServicio']").each(function() {
+            $(this).removeAttr('required');
+        });
+        $("#dia").removeAttr('required');
+        $("#selectCita").removeAttr('required');
+
+        $("#disponible").removeAttr('required');
+
+        $("input[name='idServicio']").each(function() {
+            $(this).removeAttr('required');
+        });
+        $("input[name='hora']").each(function() {
+            $(this).removeAttr('required');
+        });
+        $("input[name='dia']").each(function() {
+            $(this).removeAttr('required');
+        });
+
+        $.each(arrayCuestionarioValidator, function(index, value) {
+            $("#" + value).removeAttr('required');
+        });
+
+        switch (index) {
+
+            case 1:
+                if ($("#nombre").attr('validar') === 'validar') {
+                    $("#nombre").attr('required', 'required');
+                }
+                if ($("#mail").attr('validar') === 'validar') {
+                    $("#mail").attr('required', 'required');
+                }
+                if ($("#tipoDocumento").attr('validar') === 'validar') {
+                    $("#tipoDocumento").attr('required', 'required');
+                }
+                if ($("#dni").attr('validar') === 'validar') {
+                    $("#dni").attr('required', 'required');
+                }
+                if ($("#movil").attr('validar') === 'validar') {
+                    $("#movil").attr('required', 'required');
+                }
+                break;
+            case 2:
+                if ($("#campus").attr('validar') === 'validar') {
+                    $("#campus").attr('required', 'required');
+                }
+                if ($("#centro").attr('validar') === 'validar') {
+                    $("#centro").attr('required', 'required');
+                }
+                break;
+            case 3:
+                $("input[name='idServicio']").each(function() {
+                    if ($(this).attr('validar') === 'validar') {
+                        $(this).attr('required', 'required');
+                    }
+                });
+                $("#accordion").empty();
+                $("#capaDias").empty();
+                break;
+            case 4:
+                if ($("#movil").val().length >= 9) {
+                                    } else {
+                    $("#recordatorio option[value='2']").remove();
+                }
+                if ($('input[name="hora"]:checked').length == 0) {
+                    alertify.alert('<spam style="margin-left:50px;">Faltan datos para continuar</spam>', 'Debe seleccionar una hora para continuar  ');
+                    //No se por que se quita.
+                    exit;
+                }
+                break;
+        }
+        if (index == 3) {
+            actualizaHoras();
+        }
+        var $valid = $('#nuevaCita').parsley().validate();
+        if (!$valid) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+
+    function refreshAnimation($wizard, index) {
+        $total = $wizard.find('.nav li').length;
+        $li_width = 100 / $total;
+
+        total_steps = $wizard.find('.nav li').length;
+        move_distance = $wizard.width() / total_steps;
+        index_temp = index;
+        vertical_level = 0;
+
+        mobile_device = $(document).width() < 600 && $total > 3;
+
+        if (mobile_device) {
+            move_distance = $wizard.width() / 2;
+            index_temp = index % 2;
+            $li_width = 50;
+        }
+
+        $wizard.find('.nav li').css('width', $li_width + '%');
+
+        step_width = move_distance;
+        move_distance = move_distance * index_temp;
+
+        $current = index + 1;
+
+        if ($current == 1 || (mobile_device == true && (index % 2 == 0))) {
+            move_distance -= 8;
+        } else if ($current == total_steps || (mobile_device == true && (index % 2 == 1))) {
+            move_distance += 8;
+        }
+
+        if (mobile_device) {
+            vertical_level = parseInt(index / 2);
+            vertical_level = vertical_level * 38;
+        }
+
+        $wizard.find('.moving-tab').css('width', step_width);
+
+        $('.moving-tab').css({
+            'transform': 'translate3d(' + move_distance + 'px, ' + vertical_level + 'px, 0)',
+            'transition': 'all 0.5s cubic-bezier(0.29, 1.42, 0.79, 1)'
+        });
+    }
+    materialDesign = {
+        checkScrollForTransparentNavbar: debounce(function() {
+            if ($(document).scrollTop() > 260) {
+                if (transparent) {
+                    transparent = false;
+                    $('.navbar-color-on-scroll').removeClass('navbar-transparent');
+                }
+            } else {
+                if (!transparent) {
+                    transparent = true;
+                    $('.navbar-color-on-scroll').addClass('navbar-transparent');
+                }
+            }
+        }, 17)
+    }
+
+    function debounce(func, wait, immediate) {
+        var timeout;
+        return function() {
+            var context = this,
+                args = arguments;
+            clearTimeout(timeout);
+            timeout = setTimeout(function() {
+                timeout = null;
+                if (!immediate)
+                    func.apply(context, args);
+            }, wait);
+            if (immediate && !timeout)
+                func.apply(context, args);
+        };
+    };
+    String.prototype.nl2br = function() {
+        return this.replace(/\n/g, "<br />");
+    }
+
+    $('#getUserMetro').on('click', function() {
+        $.ajax({
+            url: 'modules/ajaxGetUserMetro.php',
+            type: 'GET',
+            data: 'dne=' + $("#dni").val(),
+            dataType: 'json',
+            success: function(json) {
+                if (json.NOMBRE != '') {
+                    $("#nombre").val(json.NOMBRE);
+                    $("#mail").val(json.MAIL);
+                    $("#codVal").val(json.DNI);
+                } else alertify.alert('<spam style="margin-left:50px;">Resultado de la busqueda</spam>', 'El usuario no existe');
+            }
+        });
+    });
+
+    function nl2br(str, is_xhtml) {
+        if (typeof str === 'undefined' || str === null) {
+            return '';
+        }
+        var breakTag = (is_xhtml || typeof is_xhtml === 'undefined') ? '<br />' : '<br>';
+        return (str + '').replace(/([^>\r\n]?)(\r\n|\n\r|\r|\n)/g, '$1' + breakTag + '$2');
+    }
+    </script>                </div>
+            </div>
+            <!-- /page content -->
+
+            <!-- footer content -->
+                        <footer>
+                <div class="pull-left">
+                                            <img src="images/custom/logoEntidad.png" class="img-responsive" style="height: 120px;" />
+                                    </div>
+                <div class="pull-right">
+                                            <a href="http://www.atisoluciones.com/" target="_blank"><img src="images/ATIS.png" class="img-responsive" style="height: 40px; margin-top: 10px;" /></a>
+                                    </div>
+                <div class="clearfix"></div>
+            </footer>
+            <!-- /footer content -->
+        </div>
+    </div>
+    <!-- Custom Theme Scripts -->
+    <script src="build/js/custom.js"></script>
+    <script>
+        $(document).ready(function() {
+            console.log('v2.15.4');
+            $(".bandera").click(function() {
+                var idLang = $(this).attr('id');
+                $.ajax({
+                    type: "GET",
+                    url: "modules/ajaxCambiaIdioma.php",
+                    data: {
+                        "lang": idLang
+                    },
+                    success: function(data) {
+                        location.reload();
+                    }
+                });
+            });
+
+        });
+    </script>
+</body>
+
+</html>
